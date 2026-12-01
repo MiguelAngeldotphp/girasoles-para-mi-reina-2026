@@ -1,0 +1,42 @@
+{
+  "day": 2,
+  "type": "notes",
+  "draft": false,
+  "title": "Cinco cositas que me gustan de ti",
+  "intro": "Te dejé cinco notitas, Reina. Ábrelas una a una. 😏",
+  "notes": [
+    {
+      "id": "note1",
+      "teaser": "Nos entendemos demasiado",
+      "title": "Nuestro sentido del humor",
+      "text": "Me gusta muchísimo que nuestro sentido del humor sea tan parecido. Me hace sentir que contigo nunca me voy a aburrir y, sobre todo, que puedo ser yo mismo cuando estoy contigo. ♡"
+    },
+    {
+      "id": "note2",
+      "teaser": "Hasta recién levantada",
+      "title": "Tu carita hermosa",
+      "text": "También me gusta muchísimo tu carita hermosa. Así estés recién levantada, me encantas. Simplemente me encanta mirarte, Reina. 🌻"
+    },
+    {
+      "id": "note3",
+      "teaser": "Mi pitbull de pelea",
+      "title": "Tu forma de ser",
+      "text": "Me vuelve loco tu forma de ser. Siento que nos complementamos en varios aspectos. Además, ya tengo a mi pitbull de pelea listo para reclamar por esas cosas que yo simplemente aceptaría, jajaja. 😏"
+    },
+    {
+      "id": "note4",
+      "teaser": "Esta no podía faltar",
+      "title": "Tu poto",
+      "text": "Tu poto. 😏"
+    },
+    {
+      "id": "note5",
+      "teaser": "Y una última cosa…",
+      "title": "Me encantas ❤️",
+      "text": "Dicen que es complicado explicar qué te gusta de alguien cuando esa persona de verdad te gusta. Y no sabes cómo se me complica a mí… Me encantas. ❤️"
+    }
+  ],
+  "closing": "Y aun así me quedo corto contigo. ♡",
+  "buttonLabel": "Me quedo con estas cinco",
+  "savedMessage": "Tus cinco notitas ya están guardadas en nuestro jardín. 🌻"
+}

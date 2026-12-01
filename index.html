@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf6e9"><meta name="description" content="24 días, pequeños detalles y un jardín de girasoles para ti.">
+<title>24 días contigo · Un pequeño jardín de sorpresas</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="guardian.css"><link rel="stylesheet" href="letter.css"><link rel="stylesheet" href="notes.css"><link rel="stylesheet" href="date-plan.css"><link rel="stylesheet" href="coupons.css"><link rel="stylesheet" href="quiz.css"><link rel="stylesheet" href="mystery.css"><script src="calendar.js" defer></script><script src="mystery-engine.js" defer></script><script src="mystery-ui.js" defer></script>
+<meta name="robots" content="noindex, nofollow"><script src="site-config.js" defer></script><script src="gift-state.js" defer></script><script src="browser-store.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#inicio"><span class="flower-mark" aria-hidden="true">✿</span> nuestro pequeño diciembre</a><a class="navlink" href="#calendario">El calendario <span aria-hidden="true">♡</span></a></header>
+<main id="inicio">
+<section class="hero">
+<div class="hero-copy"><p class="eyebrow"><span></span> UN DETALLITO PARA TI</p><h1>24 días para<br>verte <em>sonreír.</em></h1><p class="intro">Hay personas que hacen los días más bonitos.<br class="desktop"> Y luego estás tú.</p><p class="subintro">Te guardé un pequeño jardín de sorpresas.<br>Una por día, todas con un poquito de nosotros.</p><a class="primary" href="#calendario">Descubrir el calendario <span aria-hidden="true">✿</span></a><p class="handwritten">hecho con cariño, solo para ti ♡</p></div>
+<div class="hero-art"><span class="art-star" aria-hidden="true">✧</span><img src="assets/nosotros.png" alt="Nuestros dos personajes sentados juntos entre girasoles, compartiendo una flor"><span class="art-note">mi lugar favorito es contigo</span></div>
+</section>
+<div class="divider"><span></span><span aria-hidden="true">✿</span><span></span></div>
+<section class="calendar-section" id="calendario" aria-labelledby="calendar-title">
+<div class="calendar-heading"><div><p class="eyebrow">DEL 1 AL 24 DE DICIEMBRE</p><h2 id="calendar-title">Un día, una <em>pequeña alegría.</em></h2><p>Detrás de cada número, algo que preparé pensando en ti.</p></div><div class="progress-card"><span id="progress-text" aria-live="polite">0 de 24 descubiertos</span><div class="progress-track"><div id="progress-bar"></div></div><span class="progress-note">nuestro jardín va floreciendo</span></div></div>
+<p id="save-status" class="save-status" role="status" aria-live="polite"></p>
+<div class="calendar-grid" id="days"></div>
+<p class="under-calendar">Las cosas bonitas también se disfrutan poquito a poquito. <span>♡</span></p>
+</section>
+<section class="closing"><span class="closing-flower" aria-hidden="true">✿</span><p>Si fueras una flor,<br><em>siempre te elegiría a ti.</em></p><span class="small-caps">Y SI FUERAS UN DÍA, OJALÁ FUERAS TODOS.</span></section>
+</main>
+<footer><a class="brand" href="#inicio">✿ <span>24 días contigo</span></a><p>Un pequeño rincón para nosotros. <span>♡</span></p><button id="refresh-state" type="button">Actualizar progreso</button></footer>
+<dialog id="day-dialog" aria-labelledby="dialog-title"><button id="close-dialog" class="close" aria-label="Cerrar sorpresa">×</button><div class="dialog-flower" aria-hidden="true">✿</div><p class="eyebrow" id="dialog-day"></p><h2 id="dialog-title"></h2><p id="dialog-copy"></p><div id="gift-content"></div><p id="gift-save-status" class="save-status" role="status" aria-live="polite"></p><button id="keep" class="primary" type="button">Guardar este pedacito <span aria-hidden="true">♡</span></button><span id="gift-foot" class="dialog-foot">una pequeña muestra de lo que vendrá</span></dialog>
+<dialog id="guardian-dialog" class="guardian-dialog" aria-labelledby="guardian-title" aria-describedby="guardian-copy">
+<button id="close-guardian" class="close" type="button" aria-label="Cerrar mensaje">×</button>
+<p class="eyebrow">UN MOMENTITO, REINA</p>
+<div class="guardian-scene"><span class="guardian-spark" aria-hidden="true">✧</span><img src="assets/guardian.png" alt="Tu chico sonriendo y levantando un dedo para pedirte que esperes" width="1024" height="1536"></div>
+<div class="guardian-bubble"><h2 id="guardian-title">No seas ansiosa 😏</h2><p id="guardian-copy"></p></div>
+<button id="wait-guardian" class="primary" type="button">Está bien, tendré paciencia <span aria-hidden="true">♡</span></button>
+<span class="dialog-foot">lo bonito se hace esperar</span>
+</dialog>
+</body>
+</html>

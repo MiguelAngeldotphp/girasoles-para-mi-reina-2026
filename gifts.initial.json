@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "calendarYear": 2026,
+  "timeZone": "America/Lima",
+  "updatedAt": null,
+  "days": {
+    "1": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {
+        "letterKept": false,
+        "memoryAnswer": "",
+        "memoryAnsweredAt": null
+      }
+    },
+    "2": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {
+        "revealedReasons": [],
+        "reasonsRead": false
+      }
+    },
+    "3": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {}
+    },
+    "4": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {
+        "datePreferences": null,
+        "datePlanSaved": false,
+        "datePlannedAt": null
+      }
+    },
+    "5": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {
+        "savedCoupons": []
+      }
+    },
+    "6": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {
+        "quizAnswers": null,
+        "quizScore": null,
+        "quizCompleted": false,
+        "quizCompletedAt": null,
+        "quizWager": null
+      }
+    },
+    "7": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {}
+    },
+    "8": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {
+        "mysteryPositions": {},
+        "mysterySolved": false,
+        "mysteryCulprit": null,
+        "mysterySolvedAt": null,
+        "mysteryAttempts": 0,
+        "mysteryExhausted": false
+      }
+    },
+    "9": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {}
+    },
+    "10": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {}
+    },
+    "11": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {}
+    },
+    "12": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {}
+    },
+    "13": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {}
+    },
+    "14": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {}
+    },
+    "15": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {}
+    },
+    "16": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {}
+    },
+    "17": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {}
+    },
+    "18": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {}
+    },
+    "19": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {}
+    },
+    "20": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {}
+    },
+    "21": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {}
+    },
+    "22": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {}
+    },
+    "23": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {}
+    },
+    "24": {
+      "opened": false,
+      "openedAt": null,
+      "variables": {}
+    }
+  }
+}

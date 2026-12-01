@@ -1,0 +1,25 @@
+.save-status{font-size:14px;color:#665d47;line-height:1.5}
+.save-status:empty{display:none}
+.calendar-grid{margin-top:28px}
+.save-status.is-error{color:#9b482e}
+.letter-dialog{width:min(640px,calc(100% - 28px));max-height:calc(100dvh - 28px);padding:34px 38px;overflow-y:auto}
+.letter-dialog .dialog-flower{font-size:42px}
+.letter-dialog h2{font-size:34px;max-width:420px;margin:0 auto 18px}
+.letter-dialog #dialog-copy:empty{display:none}
+.letter-paper{position:relative;text-align:left;border:1px solid #e2d8bd;border-radius:5px;background:#fffaf0;padding:28px 30px;margin:22px 0 25px;box-shadow:3px 5px 0 #e9e0c866}
+.letter-paper:before{content:'♡';position:absolute;right:22px;top:15px;color:#aa8d48;font-size:25px;transform:rotate(10deg)}
+.letter-greeting{font:29px var(--hand);color:#667851;margin:0 35px 20px 0}
+.letter-paper p:not(.letter-greeting):not(.letter-signature){font:16px/1.85 var(--sans);color:#5e604e;margin:0 0 18px}
+.letter-signature{font:28px var(--hand);color:#7f714f;margin:23px 0 0;text-align:right;white-space:pre-line}
+.travel-photo{margin:22px 0 26px;padding:9px 9px 14px;background:#fffdf6;border:1px solid #ded4ba;border-radius:4px;box-shadow:3px 5px 0 #e1d9c555;transform:rotate(-1deg)}
+.travel-photo img{display:block;width:100%;height:auto;border-radius:2px}
+.travel-photo figcaption{font:24px/1.3 var(--hand);text-align:center;color:#7d7153;padding:13px 5px 0}
+.memory-question{margin-top:27px;border-top:1px dashed #d4c8a7;padding-top:24px}
+.memory-question img{display:block;width:100%;height:auto;border:7px solid #fffef8;box-shadow:0 3px 12px #61523722;transform:rotate(-1deg);border-radius:4px;margin:0 0 24px}
+.memory-question h3{font:25px/1.35 var(--hand);color:#64764f;font-weight:600;margin:0 0 21px}
+.memory-question label{display:block;font:14px var(--sans);font-weight:600;color:#555b43;margin-bottom:9px}
+.memory-question textarea{display:block;width:100%;resize:vertical;min-height:110px;max-height:300px;background:#fffdf7;border:1px solid #cfc7ad;border-radius:7px;padding:13px;font:16px/1.6 var(--sans);color:var(--ink)}
+.memory-question textarea:focus-visible{outline:2px solid #85956b;outline-offset:3px}
+.letter-paper .memory-question p.memory-help{font-size:14px;line-height:1.6;color:#81704e;margin:12px 0 0}
+.primary:disabled{opacity:.65;cursor:wait;transform:none}
+@media(max-width:650px){.letter-dialog{padding:29px 18px 24px}.letter-dialog h2{font-size:29px}.letter-paper{padding:24px 20px}.letter-paper p:not(.letter-greeting):not(.letter-signature){font-size:16px;line-height:1.8}.letter-dialog .primary{width:100%;gap:12px}}

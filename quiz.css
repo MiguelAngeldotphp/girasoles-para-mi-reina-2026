@@ -1,0 +1,28 @@
+.quiz-dialog{width:min(620px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow-y:auto;padding:32px}
+.quiz-dialog h2{font-size:34px;max-width:450px;margin:0 auto 18px}
+.quiz-dialog #dialog-copy{font-size:16px;line-height:1.7;margin-bottom:25px}
+.quiz-progress{font:21px var(--hand);color:#817357;margin:18px 0 10px}
+.quiz-track{display:flex;gap:7px;margin:0 0 25px}
+.quiz-track span{height:5px;flex:1;border-radius:6px;background:#e2ddcb}
+.quiz-track span.is-current{background:#7a8b61}
+.quiz-question{border:0;margin:0;padding:0;text-align:left;min-width:0}
+.quiz-question legend{font:26px/1.35 var(--hand);font-weight:600;color:#5b6e48;margin-bottom:20px;padding:0}
+.quiz-option{position:relative;display:flex;align-items:center;gap:12px;padding:16px;margin-bottom:12px;text-align:left;border:1px solid #d6cbb0;background:#f6eed8;border-radius:8px;cursor:pointer;color:#555c45;font-size:16px;line-height:1.5}
+.quiz-option input{width:18px;height:18px;flex:0 0 18px;accent-color:#687c50;margin:0}
+.quiz-option:has(input:checked){border-color:#76895d;background:#e7eedb;box-shadow:0 0 0 2px #76895d22}
+.quiz-option:has(input:focus-visible){outline:3px solid #c09b48;outline-offset:3px}
+.quiz-previous,.quiz-retry{border:0;background:none;color:#73775f;padding:12px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.quiz-previous{display:block;margin:5px auto 13px}
+.quiz-previous[hidden]{display:none}
+.quiz-result{background:#edf0e1;border:1px dashed #aebc91;padding:25px 22px;border-radius:10px;margin:25px 0}
+.quiz-score{font:55px/1.2 var(--serif);color:#61774d;margin:0 0 13px}
+.quiz-result h3{font:28px/1.3 var(--hand);font-weight:600;margin:10px 0;color:#576d43}
+.quiz-result p:not(.quiz-score){font-size:16px;line-height:1.7;color:#697057}
+.quiz-wager{background:#f6ebcd;border:1px dashed #c4aa69;border-radius:9px;padding:17px 18px;margin:20px 0;text-align:left}
+.quiz-wager h3{font:25px/1.25 var(--hand);font-weight:600;color:#7e6637;margin:0 0 10px}
+.quiz-wager p{font-size:15px;line-height:1.65;color:#706248;margin:7px 0}
+.quiz-wager .wager-attempt{font-size:14px;color:#827454}
+.quiz-result .wager-outcome{font:26px/1.5 var(--hand);font-weight:600;color:#626d47;background:#fffaf0;border:1px dashed #cabb8a;padding:17px;border-radius:8px;margin:20px 0}
+.quiz-result .wager-score{font-size:14px;color:#807459}
+.quiz-practice{font-size:14px;color:#7f714e;line-height:1.6;margin:14px 0}
+@media(max-width:650px){.quiz-dialog{padding:30px 20px}.quiz-dialog h2{font-size:30px}.quiz-question legend{font-size:25px}.quiz-option{padding:14px}.quiz-dialog>.primary{width:100%}}

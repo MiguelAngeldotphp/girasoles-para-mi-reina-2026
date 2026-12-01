@@ -1,0 +1,18 @@
+{
+  "day": 7,
+  "type": "photo-letter",
+  "title": "Huancaya, contigo",
+  "greeting": "Reina 🌻",
+  "photo": {
+    "src": "assets/huancaya.png",
+    "alt": "Los dos juntos frente a las cascadas durante nuestro viaje a Huancaya",
+    "caption": "Nuestro viaje a Huancaya ♡"
+  },
+  "paragraphs": [
+    "No sabes lo mucho que me encantó ese viaje contigo. Aunque, si te soy sincero, todavía estoy un poquito resentido con tu sistema inmune y esa poca resistencia a la altura… ¡YO QUERÍA IR A LA FOGATAAAAA! JAJAJA. 😂",
+    "Fuera de eso, me gustó muchísimo. Disfruté un montón de ese viaje y de compartirlo contigo.",
+    "Así que uso este séptimo girasol para manifestar muchos más viajes a tu lado, Reina. Porque los viajes sin ti son solo viajes; tú les agregas lo bello y lo lindo. ❤️"
+  ],
+  "buttonLabel": "Me guardo este viaje",
+  "footnote": "por muchos más destinos contigo"
+}

@@ -1,0 +1,16 @@
+{
+  "day": 4,
+  "type": "date-plan",
+  "title": "Una cita a tu gusto, Reina",
+  "intro": "Hoy tú pones los gustos y yo pongo las ganas de verte. Elige una opción de cada pareja y armamos nuestro próximo plan. 😏",
+  "questions": [
+    {"id":"food","legend":"¿Qué se te antoja?","options":[{"value":"sweet","label":"Algo dulce","detail":"Un antojito para compartir","icon":"🍰"},{"value":"savory","label":"Algo salado","detail":"Un gustito de los buenos","icon":"🍕"}]},
+    {"id":"activity","legend":"¿Qué hacemos después?","options":[{"value":"calm","label":"Un plan tranquilo","detail":"Tiempo para nosotros","icon":"☕"},{"value":"walk","label":"Salir a pasear","detail":"Caminar y conversar","icon":"🌿"}]},
+    {"id":"planning","legend":"¿Quién elige los detalles?","options":[{"value":"surprise","label":"Sorpréndeme","detail":"Me encargo yo, Reina","icon":"🎁"},{"value":"together","label":"Elegimos juntos","detail":"Lo planeamos entre los dos","icon":"♡"}]}
+  ],
+  "buttonLabel": "Así quiero nuestra cita",
+  "ticketTitle": "Tenemos una cita pendiente",
+  "confirmation": "Listo, Reina. Tú pusiste los gustos; yo me encargo del plan. 😏",
+  "footnote": "la fecha la elegimos juntos",
+  "editLabel": "Cambiar mis elecciones"
+}

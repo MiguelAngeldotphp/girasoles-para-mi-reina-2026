@@ -1,0 +1,30 @@
+{
+  "day": 6,
+  "type": "quiz",
+  "title": "¿Cuánto conoces a tu mongolito?",
+  "intro": "A ver, Reina… hoy toca ver qué tanto me tienes fichado. Cinco preguntitas sobre mí, cuatro alternativas y una sola respuesta correcta en cada una. 😏",
+  "questions": [
+    {"id":"color","question":"¿Cuál es mi color favorito?","options":[{"value":"green","label":"Verde"},{"value":"black","label":"Negro"},{"value":"blue","label":"Azul"},{"value":"red","label":"Rojo"}],"correct":"blue"},
+    {"id":"anime","question":"¿Cuál es mi anime favorito?","options":[{"value":"naruto","label":"Naruto"},{"value":"kimetsu","label":"Kimetsu no Yaiba"},{"value":"one-piece","label":"One Piece"},{"value":"attack-on-titan","label":"Attack on Titan"}],"correct":"kimetsu"},
+    {"id":"sport","question":"¿Cuál es mi deporte favorito?","options":[{"value":"basketball","label":"Básquet"},{"value":"volleyball","label":"Vóley"},{"value":"tennis","label":"Tenis"},{"value":"football","label":"Fútbol"}],"correct":"football"},
+    {"id":"movie","question":"¿Cuál es mi película favorita?","options":[{"value":"treasure-planet","label":"El planeta del tesoro"},{"value":"interstellar","label":"Interestelar"},{"value":"atlantis","label":"Atlantis: el imperio perdido"},{"value":"spider-verse","label":"Spider-Man: un nuevo universo"}],"correct":"treasure-planet"},
+    {"id":"tattoos","question":"¿Cuántos tatuajes tengo?","options":[{"value":"5","label":"5 tatuajes"},{"value":"9","label":"9 tatuajes"},{"value":"7","label":"7 tatuajes"},{"value":"6","label":"6 tatuajes"}],"correct":"7"}
+  ],
+  "nextLabel": "Siguiente preguntita",
+  "submitLabel": "A ver cómo me fue",
+  "previousLabel": "La anterior",
+  "wager": {
+    "minimumCorrect": 4,
+    "title": "El trato de la cancha 🍿",
+    "rule": "Si aciertas al menos 4 de las 5, yo pago la cancha en nuestra próxima salida al cine. Con 3 o menos, te toca pagarla a ti, Reina. 😏",
+    "attemptRule": "Solo cuenta tu primer intento. Después puedes practicar, pero la apuesta ya queda decidida.",
+    "winMessage": "Ganaste, Reina. La cancha de nuestra próxima salida al cine la pago yo. 🍿",
+    "loseMessage": "Esta vez te toca, Reina: en nuestra próxima salida al cine tú pagas la cancha. 😏🍿",
+    "practiceLabel": "Practicar sin cambiar la apuesta"
+  },
+  "goodResult": "Me tienes bien fichado, Reina 😏",
+  "otherResult": "Me toca contarte más cositas 😏",
+  "closing": "Con memoria perfecta o selectiva, mi parte favorita de esta historia sigues siendo tú. ♡",
+  "retryLabel": "Volver a jugar",
+  "footnote": "aquí se vale reírse, Reina"
+}

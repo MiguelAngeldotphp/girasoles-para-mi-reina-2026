@@ -1,0 +1,23 @@
+{
+  "day": 1,
+  "type": "letter",
+  "title": "Reina, esto empieza contigo",
+  "greeting": "Hola, Reina 🌻",
+  "paragraphs": [
+    "Si estás leyendo esto significa que abriste el primer Girasol de los 24.",
+    "Quería hacer algo muy personalizado y especial para nosotros dos. Esta es la bienvenida a todas las cosas bonitas que estoy preparando para ti <3. Quiero demostrarte y dejarte súper claro que eres muy especial para mí y que, a mi manera, siempre encontraré cómo llenarte de detalles.",
+    "Eso sí, no seas ansiosa, Reina 😏. Todo está bien resguardado para que cada sorpresa se abra en su día. Así vas entrenando ese autocontrol, jajaja.",
+    "Espero que cada una de estas sorpresitas te saque una sonrisa y haga tus días un poquito más bonitos."
+  ],
+  "memory": {
+    "image": "assets/primer-recuerdo.png",
+    "alt": "Una de nuestras primeras fotos juntos, frente al espejo de un ascensor",
+    "question": "Esta fue una de las primeras fotos que nos tomamos. ¿Recuerdas qué hacíamos aquí?",
+    "label": "Solo respuestas incorrectas 😏",
+    "placeholder": "Invéntate una historia, Reina…",
+    "requiredMessage": "Para abrir los regalos de los siguientes días, primero tienes que escribir y guardar tu respuesta. ♡"
+  },
+  "signature": "Te quiere mucho,\ntu mongolito favorito ♡",
+  "buttonLabel": "Guardar mi respuesta",
+  "savedMessage": "Tu recuerdo quedó guardado. Los próximos girasoles te esperan en su día. 🌻"
+}

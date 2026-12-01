@@ -1,0 +1,19 @@
+.guardian-dialog{width:min(470px,calc(100% - 28px));padding:30px 28px 25px;overflow-x:hidden;max-height:calc(100dvh - 28px)}
+.guardian-dialog>.eyebrow{font-size:11px;margin:9px 20px 8px;color:#82724f}
+.guardian-scene{position:relative;height:220px;margin:0 auto;width:230px}
+.guardian-scene:before{content:'';position:absolute;inset:24px 0 -4px;border-radius:50% 50% 35% 35%;background:#ece5cb}
+.guardian-scene img{position:relative;display:block;height:100%;width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 5px 4px #61523714)}
+.guardian-spark{position:absolute;right:-5px;top:32px;color:#bd9033;font-size:34px;transform:rotate(12deg)}
+.guardian-bubble{position:relative;background:#fffaf0;border:1px solid #ddcfaa;border-radius:15px;padding:20px 18px;margin:0 0 23px;box-shadow:0 4px 0 #e5d9be55}
+.guardian-bubble:before{content:'';position:absolute;top:-8px;left:calc(50% - 7px);width:13px;height:13px;background:#fffaf0;border-left:1px solid #ddcfaa;border-top:1px solid #ddcfaa;transform:rotate(45deg)}
+.guardian-bubble h2{font-size:31px;margin:0 0 9px}
+.guardian-bubble p{font-size:16px;line-height:1.6;margin:0;color:#746c58}
+.guardian-dialog .primary{font-size:14px;width:100%;gap:14px}
+.guardian-dialog[open] .guardian-scene{animation:guardian-arrive .35s ease-out both}
+.guardian-dialog[open] .guardian-bubble{animation:guardian-speak .25s .12s ease-out both}
+.day.is-locked .day-icon{font-size:20px;color:#80795c}
+.day.is-today{outline:2px solid #8b9c69;outline-offset:3px}
+.day.is-today .day-caption{font-weight:600}
+@keyframes guardian-arrive{from{opacity:0;transform:translateY(14px) rotate(-3deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+@keyframes guardian-speak{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+@media(max-width:400px),(max-height:720px){.guardian-dialog{padding:23px 20px 20px}.guardian-scene{height:170px;width:190px}.guardian-bubble{padding:15px;margin-bottom:18px}.guardian-bubble h2{font-size:27px}.guardian-dialog .dialog-foot{margin-top:10px}}

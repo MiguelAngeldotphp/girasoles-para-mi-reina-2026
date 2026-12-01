@@ -1,0 +1,37 @@
+{
+  "day": 8,
+  "type": "mystery",
+  "title": "¿Quién se robó el octavo girasol?",
+  "intro": "Detective Reina, tu girasol desapareció entre reinos y escuadrones. Cuatro sospechosos, cinco pistas y una sola solución. ¿Me ayudas a encontrarlo? 🔎🌻",
+  "size": 4,
+  "maxAttempts": 3,
+  "suspects": [
+    {"id":"reina","name":"Reina","short":"Reina","icon":"👑"},
+    {"id":"mongolito","name":"Loquito","short":"Loquito","icon":"😏"},
+    {"id":"florista","name":"Yuno","short":"Yuno","icon":"🍃"},
+    {"id":"jardinero","name":"Asta","short":"Asta","icon":"⚔️"}
+  ],
+  "rooms": [
+    {"id":"letters","name":"Reino del Trébol","color":"letters"},
+    {"id":"kitchen","name":"Reino de la Pica","color":"kitchen"},
+    {"id":"garden","name":"Guarida de los Toros Negros","color":"garden"},
+    {"id":"cinema","name":"Base del Amanecer Dorado","color":"cinema"}
+  ],
+  "stolenRoom": "garden",
+  "evidence": "El girasol desapareció de la Guarida de los Toros Negros. Quien estaba allí se lo llevó.",
+  "rules": ["Coloca a cada sospechoso una sola vez.","Debe haber una persona por fila, una por columna y una por lugar de color.","Todas las pistas deben cumplirse. Las filas van de arriba abajo; las columnas, de izquierda a derecha.","Tienes solo 3 oportunidades: cada tablero completo que compruebes cuenta como un intento. Mover personajes o limpiar el tablero no gasta oportunidades ni recupera las usadas."],
+  "clues": [
+    {"text":"Reina estaba en la primera fila.","type":"row","person":"reina","value":0},
+    {"text":"Yuno estaba en el Reino de la Pica.","type":"room","person":"florista","value":"kitchen"},
+    {"text":"Asta estaba en la última fila, pero no en ninguna de las dos columnas de los extremos.","type":"last-row-not-edge-column","person":"jardinero"},
+    {"text":"Loquito estaba exactamente una columna a la derecha de Reina (aunque en otra fila).","type":"column-offset","person":"mongolito","other":"reina","value":1},
+    {"text":"Asta estaba exactamente una fila debajo de Loquito (aunque en otra columna).","type":"row-offset","person":"jardinero","other":"mongolito","value":1}
+  ],
+  "instructions": "Elige un sospechoso y toca una casilla. Para moverlo, toca otra; para retirarlo, vuelve a tocar su casilla con él seleccionado.",
+  "buttonLabel": "Comprobar mi deducción",
+  "solvedTitle": "Caso cerrado, detective Reina",
+  "solvedMessage": "Fui yo, Reina 😏. Lo escondí para poder regalártelo yo mismo. Porque, entre tantas flores, tú sigues siendo mi favorita. ❤️",
+  "exhaustedTitle": "Se acabaron las oportunidades, Reina",
+  "exhaustedMessage": "Este misterio se queda sin resolver, detective. Hasta los mejores magos tienen un día difícil. Tu próximo girasol te espera en su fecha. 🌻♡",
+  "footnote": "un misterio original para mi detective favorita"
+}

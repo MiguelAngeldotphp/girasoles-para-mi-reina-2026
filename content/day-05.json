@@ -1,0 +1,14 @@
+{
+  "day": 5,
+  "type": "coupons",
+  "title": "Volvamos a Larcomar, Reina",
+  "intro": "Hay salidas que se quedan contigo. La nuestra en Larcomar marcó un antes y un después para mí, y quiero volver a compartir un ratito de esa historia contigo. ♡",
+  "coupons": [
+    {"id":"larcomar","icon":"♡","title":"Repetir nuestra salida a Larcomar","text":"Un vale para volver al lugar donde todo empezó a sentirse diferente. Esta vez, con todo lo bonito que sentimos ahora."}
+  ],
+  "saveLabel": "Me guardo esta salida",
+  "savedLabel": "Nuestra salida queda pendiente ♡",
+  "closing": "Para celebrar todo lo bonito que empezó ahí. ❤️",
+  "footnote": "la fecha la elegimos juntos",
+  "buttonLabel": "Volver al jardín"
+}
