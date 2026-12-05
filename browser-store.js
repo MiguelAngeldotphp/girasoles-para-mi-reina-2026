@@ -29,9 +29,7 @@ globalThis.createGirasolBrowserStore = function({storage, key, loadInitial, load
           (variables !== undefined && (!variables || Array.isArray(variables) || typeof variables !== 'object' ||
             Object.keys(variables).some(key => ['__proto__','constructor','prototype','memoryAnsweredAt','datePlannedAt','quizCompletedAt','quizWager','mysterySolved','mysteryCulprit','mysterySolvedAt','mysteryAttempts','mysteryExhausted'].includes(key))))) fail('Estado inválido.');
         const dayStatus = globalThis.CalendarSchedule.status(day, instant);
-        const recovery = day === 1 && dayStatus === 'past' && !('opened' in patch) &&
-          variables && Object.keys(variables).length === 1 && 'memoryAnswer' in variables;
-        if (dayStatus !== 'today' && !recovery) fail('Esta sorpresa solo se abre en su fecha', undefined, dayStatus);
+        if (dayStatus === 'future') fail('Esta sorpresa todavía no se puede abrir', undefined, dayStatus);
         const next = await globalThis.GirasolState.update(state, day, patch, instant, loadContent);
         try { storage.setItem(key, JSON.stringify(next)); }
         catch { fail('No pudimos guardar el progreso. Permite el almacenamiento de este sitio y vuelve a intentarlo.'); }

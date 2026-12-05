@@ -25,7 +25,7 @@ const themes = [
  ['Mi regalo eres tú','El último día guardará el detalle más especial de todos.','✿','el gran día']
 ];
 const schedule = globalThis.CalendarSchedule;
-let opened = new Set(), giftState, savedGiftState, serverClock, busy = false, dayOne, dayTwo, dayThree, dayFour, dayFive, daySix, daySeven, dayEight, quizAdvance, mysteryCheck;
+let opened = new Set(), giftState, serverClock, busy = false, dayOne, dayTwo, dayThree, dayFour, dayFive, daySix, daySeven, dayEight, quizAdvance, mysteryCheck;
 function now() {
   return serverClock ? new Date(serverClock.time + performance.now() - serverClock.received) : new Date();
 }
@@ -36,7 +36,6 @@ function notify(message = '', error = false, target = '#save-status') {
 }
 function applyState(payload) {
   giftState = payload.state;
-  savedGiftState = payload.state;
   serverClock = {time:Date.parse(payload.serverTime), received:performance.now()};
   opened = new Set(Object.entries(giftState.days).filter(([, gift]) => gift.opened).map(([day]) => Number(day)));
   render();
@@ -62,16 +61,6 @@ async function loadState({silent = false} = {}) {
   catch (error) { if (!silent) notify(error.message, true); return false; }
 }
 async function updateGift(day, patch) {
-  // Al visitar una fecha pasada, se conserva toda la interacción dentro de la
-  // vista abierta y no se escribe en el almacenamiento del navegador.
-  if (schedule.status(day, now()) === 'past') {
-    giftState = await globalThis.GirasolState.update(
-      giftState, day, patch, now(),
-      historicDay => api(`/content/day-${String(historicDay).padStart(2, '0')}.json`)
-    );
-    opened = new Set(Object.entries(giftState.days).filter(([, gift]) => gift.opened).map(([day]) => Number(day)));
-    return;
-  }
   const payload = await api(`/api/days/${day}`, {method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify(patch)});
   applyState(payload);
 }
@@ -96,6 +85,13 @@ function hasMemoryAnswer() {
   const answer = giftState?.days?.['1']?.variables?.memoryAnswer;
   return typeof answer === 'string' && answer.trim().length > 0;
 }
+function syncTaskButton() {
+  const button = document.querySelector('#complete-day');
+  const completed = giftState?.days?.[String(selected)]?.variables?.taskCompleted === true;
+  button.textContent = completed ? '✓ Tarea cumplida' : 'Marcar tarea cumplida ✓';
+  button.disabled = completed;
+  button.setAttribute('aria-pressed', String(completed));
+}
 function render() {
   const focusedDay = document.activeElement?.closest('.day')?.dataset.day;
   const instant = now();
@@ -103,20 +99,22 @@ function render() {
   themes.forEach((theme, index) => {
     const day = index + 1, state = schedule.status(day, instant), available = state !== 'future';
     const pendingMemory = day === 1 && state === 'past' && giftState && !hasMemoryAnswer();
+    const completed = giftState?.days?.[String(day)]?.variables?.taskCompleted === true;
     const b = document.createElement('button');
     b.type = 'button';
     b.dataset.day = day;
     b.className = 'day' + (day === 24 ? ' day-special' : '') +
       (opened.has(day) ? ' opened' : '') + (state === 'today' ? ' is-today' : state === 'past' ? ' is-past' : ' is-locked');
     if (state === 'today') b.setAttribute('aria-current', 'date');
-    b.setAttribute('aria-label', `Día ${day}, ${pendingMemory ? 'recuerdo pendiente' : state === 'today' ? 'sorpresa de hoy' : state === 'past' ? 'consulta disponible' : 'todavía cerrado'}${opened.has(day) ? ', descubierto' : ''}`);
-    b.innerHTML = `<span class="day-label">DICIEMBRE</span><span class="day-number">${String(day).padStart(2, '0')}</span><span class="day-icon" aria-hidden="true">${available ? theme[2] : '♧'}</span><span class="day-caption">${pendingMemory ? 'tu recuerdo pendiente' : state === 'today' ? 'ábreme hoy' : state === 'past' ? 'ver de nuevo' : 'a su tiempo'}</span>`;
+    b.setAttribute('aria-label', `Día ${day}, ${pendingMemory ? 'recuerdo pendiente' : state === 'today' ? 'sorpresa de hoy' : state === 'past' ? 'sorpresa disponible' : 'todavía cerrado'}${opened.has(day) ? ', ya abierto' : ''}${completed ? ', tarea cumplida' : ''}`);
+    b.innerHTML = `<span class="day-label">DICIEMBRE</span><span class="day-number">${String(day).padStart(2, '0')}</span><span class="day-icon" aria-hidden="true">${available ? theme[2] : '♧'}</span><span class="day-caption">${completed ? 'tarea cumplida' : pendingMemory ? 'tu recuerdo pendiente' : opened.has(day) ? 'ya lo abriste' : state === 'today' ? 'ábreme hoy' : state === 'past' ? 'ábreme' : 'a su tiempo'}</span>`;
     b.addEventListener('click', () => showDay(day));
     grid.append(b);
   });
   document.querySelector('#progress-text').textContent = `${opened.size} de 24 descubiertos`;
   document.querySelector('#progress-bar').style.width = `${opened.size / 24 * 100}%`;
   if (focusedDay) grid.querySelector(`[data-day="${focusedDay}"]`)?.focus();
+  syncTaskButton();
 }
 function showGuardian(day, state) {
   guardian.dataset.action = 'wait';
@@ -511,12 +509,10 @@ async function showDay(day) {
   if (busy || dialog.open || guardian.open) return;
   selected = day;
   const state = schedule.status(day, now());
-  const recovery = day === 1 && state === 'past' && giftState && !hasMemoryAnswer();
   if (state === 'future') { showGuardian(day, state); return; }
   busy = true;
   try {
   if (!giftState && !await loadState()) return;
-  if (state === 'past') giftState = structuredClone(savedGiftState);
   if (day === 1 && !dayOne) dayOne = await api('/content/day-01.json');
   if (day === 2 && !dayTwo) dayTwo = await api('/content/day-02.json');
   if (day === 3 && !dayThree) dayThree = await api('/content/day-03.json');
@@ -525,11 +521,11 @@ async function showDay(day) {
   if (day === 6 && !daySix) daySix = await api('/content/day-06.json');
   if (day === 7 && !daySeven) daySeven = await api('/content/day-07.json');
   if (day === 8 && !dayEight) dayEight = await api('/content/day-08.json');
-  if (state === 'today' && !recovery) await updateGift(day, {opened:true});
+  await updateGift(day, {opened:true});
   notify();
   notify('', false, '#gift-save-status');
   document.querySelector('#dialog-day').textContent = `DÍA ${String(day).padStart(2, '0')} · DICIEMBRE`;
-  document.querySelector('#dialog-title').textContent = recovery ? 'Nos falta un recuerdo, Reina' : day === 1 ? dayOne.title : day === 2 ? dayTwo.title : day === 3 ? dayThree.title : day === 4 ? dayFour.title : day === 5 ? dayFive.title : day === 6 ? daySix.title : day === 7 ? daySeven.title : day === 8 ? dayEight.title : themes[day - 1][0];
+  document.querySelector('#dialog-title').textContent = day === 1 ? dayOne.title : day === 2 ? dayTwo.title : day === 3 ? dayThree.title : day === 4 ? dayFour.title : day === 5 ? dayFive.title : day === 6 ? daySix.title : day === 7 ? daySeven.title : day === 8 ? dayEight.title : themes[day - 1][0];
   document.querySelector('#dialog-copy').textContent = [1, 3, 7].includes(day) ? '' : day === 2 ? dayTwo.intro : day === 4 ? dayFour.intro : day === 5 ? dayFive.intro : day === 6 ? daySix.intro : day === 8 ? dayEight.intro : themes[day - 1][1];
   dialog.classList.toggle('letter-dialog', [1, 3, 7].includes(day));
   dialog.classList.toggle('notes-dialog', day === 2);
@@ -537,14 +533,12 @@ async function showDay(day) {
   dialog.classList.toggle('coupons-dialog', day === 5);
   dialog.classList.toggle('quiz-dialog', day === 6);
   dialog.classList.toggle('mystery-dialog', day === 8);
-  dialog.dataset.recovery = String(Boolean(recovery));
-  dialog.dataset.preview = String(state === 'past');
   const content = document.querySelector('#gift-content');
   content.replaceChildren();
   if (day === 1) {
     const paper = document.createElement('article');
     paper.className = 'letter-paper';
-    for (const [text, className] of recovery ? [] : [[dayOne.greeting, 'letter-greeting'], ...dayOne.paragraphs.map(text => [text, ''])]) {
+    for (const [text, className] of [[dayOne.greeting, 'letter-greeting'], ...dayOne.paragraphs.map(text => [text, ''])]) {
       const p = document.createElement('p');
       p.textContent = text;
       p.className = className;
@@ -659,12 +653,6 @@ function closeOnBackdrop(event) {
 for (const modal of [dialog, guardian]) {
   modal.addEventListener('click', closeOnBackdrop);
   modal.addEventListener('close', () => {
-    if (modal === dialog && dialog.dataset.preview === 'true') {
-      giftState = savedGiftState;
-      opened = new Set(Object.entries(giftState.days).filter(([, gift]) => gift.opened).map(([day]) => Number(day)));
-      dialog.dataset.preview = 'false';
-      render();
-    }
     if (!dialog.open && !guardian.open) grid.querySelector(`[data-day="${selected}"]`)?.focus();
   });
 }
@@ -678,7 +666,6 @@ document.querySelector('#wait-guardian').addEventListener('click', () => {
 document.querySelector('#keep').addEventListener('click', async () => {
   if (busy) return;
   const state = schedule.status(selected, now());
-  const recovery = selected === 1 && dialog.dataset.recovery === 'true' && state === 'past';
   if (state === 'future') { dialog.close(); showGuardian(selected, state); render(); return; }
   if (selected === 4) { await saveDatePlan(); return; }
   if (selected === 6) { await quizAdvance(); return; }
@@ -693,7 +680,7 @@ document.querySelector('#keep').addEventListener('click', async () => {
   const button = document.querySelector('#keep');
   button.disabled = true;
   try {
-    await updateGift(1, {variables:recovery ? {memoryAnswer:text} : {letterKept:true, memoryAnswer:text}});
+    await updateGift(1, {variables:{letterKept:true, memoryAnswer:text}});
     notify(dayOne.savedMessage, false, '#gift-save-status');
     button.textContent = 'Volver al jardín ♡';
   } catch (error) {
@@ -701,12 +688,25 @@ document.querySelector('#keep').addEventListener('click', async () => {
     else notify(error.message, true, '#gift-save-status');
   } finally { busy = false; button.disabled = false; }
 });
+document.querySelector('#complete-day').addEventListener('click', async () => {
+  if (busy) return;
+  busy = true;
+  document.querySelector('#complete-day').disabled = true;
+  try {
+    await updateGift(selected, {variables:{taskCompleted:true}});
+    notify('Tarea cumplida y guardada. ✓', false, '#gift-save-status');
+  } catch (error) {
+    if (error.dayStatus) { dialog.close(); showGuardian(selected, error.dayStatus); }
+    else if (error.code === 'DAY_ONE_ANSWER_REQUIRED') { dialog.close(); showMemoryReminder(); }
+    else notify(error.message, true, '#gift-save-status');
+  } finally { busy = false; syncTaskButton(); }
+});
 document.querySelector('#refresh-state').addEventListener('click', async () => {
   if (await loadState()) notify('Tu jardín está al día. 🌻');
 });
 function refreshDate() {
-  // Cierra también una sorpresa que se haya quedado abierta al pasar medianoche.
-  if (dialog.open && dialog.dataset.recovery !== 'true' && schedule.status(selected, now()) === 'future') {
+  // Las sorpresas anteriores permanecen disponibles después de medianoche.
+  if (dialog.open && schedule.status(selected, now()) === 'future') {
     dialog.close();
     showGuardian(selected, schedule.status(selected, now()));
   }
