@@ -35,6 +35,76 @@ if (day === 2) {
   const revealed = [...new Set([...previous, ...incoming])].filter(id => noteIds.includes(id)).sort();
   patch = {...patch, variables:{...patch.variables, revealedReasons:revealed, reasonsRead:revealed.length === noteIds.length}};
 }
+if (day === 9 && patch.variables && 'revealedAdmiration' in patch.variables) {
+  const content = await loadContent(9);
+  const ids = content.cards.map(card => card.id);
+  const incoming = patch.variables.revealedAdmiration;
+  if (!Array.isArray(incoming) || incoming.some(id => !ids.includes(id))) {
+    const error = new Error('Ese girasol no forma parte de esta sorpresa.');
+    error.code = 'INVALID_ADMIRATION';
+    throw error;
+  }
+  const previous = Array.isArray(gift.variables.revealedAdmiration) ? gift.variables.revealedAdmiration : [];
+  const revealed = [...new Set([...previous, ...incoming])].filter(id => ids.includes(id)).sort();
+  patch = {...patch, variables:{...patch.variables, revealedAdmiration:revealed, admirationRead:revealed.length === ids.length}};
+}
+if (day === 10) {
+  const definition = await loadContent(10), engine = globalThis.GirasolPuzzle;
+  const variables = patch.variables ?? {}, previous = gift.variables.puzzleOrder;
+  const moving = 'puzzleOrder' in variables, shuffling = variables.puzzleShuffle === true;
+  const invalid = message => { const error = new Error(message); error.code = 'INVALID_PUZZLE'; throw error; };
+  if (('puzzleShuffle' in variables && !shuffling) || (moving && shuffling)) invalid('Movimiento inválido.');
+  if (previous !== undefined && !engine.validOrder(definition.size, previous)) invalid('No pudimos leer el tablero guardado. Conserva este navegador e inténtalo de nuevo.');
+  let order = previous ?? engine.shuffle(definition.size), moves = gift.variables.puzzleMoves ?? 0;
+  if (shuffling) { order = engine.shuffle(definition.size); moves = 0; }
+  if (moving) {
+    if (!engine.validOrder(definition.size, variables.puzzleOrder) || !previous ||
+      engine.isSolved(previous) || !engine.isSwap(previous, variables.puzzleOrder)) {
+      invalid('Intercambia solo dos piezas. Si abriste otra pestaña, actualiza el progreso para continuar.');
+    }
+    order = variables.puzzleOrder;
+    moves++;
+  }
+  const solved = engine.isSolved(order);
+  const {puzzleShuffle, ...savedVariables} = variables;
+  patch = {...patch, variables:{...savedVariables, puzzleOrder:order, puzzleMoves:moves, puzzleSolved:solved,
+    puzzleSolvedAt:gift.variables.puzzleSolvedAt ?? (solved ? now.toISOString() : null),
+    ...(solved ? {taskCompleted:true} : {})}};
+}
+if (day === 11 && patch.variables && ('phraseRanking' in patch.variables || 'extraPhrase' in patch.variables)) {
+  const definition = await loadContent(11), ids = definition.phrases.map(phrase => phrase.id);
+  const ranking = patch.variables.phraseRanking ?? gift.variables.phraseRanking;
+  const extra = 'extraPhrase' in patch.variables ? patch.variables.extraPhrase : gift.variables.extraPhrase ?? '';
+  if (!Array.isArray(ranking) || ranking.length !== ids.length || new Set(ranking).size !== ids.length || ranking.some(id => !ids.includes(id))) {
+    const error = new Error('Ordena las cinco frases, sin repetir ni dejar ninguna fuera.');
+    error.code = 'INVALID_PHRASE_RANKING';
+    throw error;
+  }
+  if (typeof extra !== 'string' || extra.trim().length > 200) {
+    const error = new Error('La frase adicional puede tener hasta 200 caracteres.');
+    error.code = 'INVALID_EXTRA_PHRASE';
+    throw error;
+  }
+  patch = {...patch, variables:{...patch.variables, phraseRanking:[...ranking], extraPhrase:extra.trim(),
+    phraseRankingSaved:true, phraseRankingSavedAt:gift.variables.phraseRankingSavedAt ?? now.toISOString(), taskCompleted:true}};
+}
+if (day === 13 && patch.variables && ['storyAction','storyAnswers','storyVariant'].some(key => key in patch.variables)) {
+  const definition = await loadContent(13), engine = globalThis.GirasolStory;
+  const action = patch.variables.storyAction;
+  if (!['generate','favorite'].includes(action)) {
+    const error = new Error('Elige crear una historia o guardar tu favorita.');
+    error.code = 'INVALID_STORY_ACTION';
+    throw error;
+  }
+  if (action === 'generate') {
+    const story = engine.compose(definition, patch.variables.storyAnswers, patch.variables.storyVariant);
+    const {storyAction, ...variables} = patch.variables;
+    patch = {...patch, variables:{...variables, storyAnswers:story.answers, storyVariant:story.variantId, storyGeneratedAt:now.toISOString()}};
+  } else {
+    const story = engine.compose(definition, gift.variables.storyAnswers, gift.variables.storyVariant);
+    patch = {...patch, variables:{storyFavorite:{...story, savedAt:now.toISOString()}, taskCompleted:true}};
+  }
+}
 if (day === 4 && patch.variables) {
   const content = await loadContent(4);
   const supplied = 'datePreferences' in patch.variables;

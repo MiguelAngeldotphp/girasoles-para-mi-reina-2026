@@ -1,0 +1,46 @@
+{
+  "day": 13,
+  "type": "our-silly-story",
+  "title": "Nuestra historia más absurda",
+  "intro": "Reina, hoy inventamos una aventura muy nuestra. Tú pones cinco ingredientes y el resto lo pone este pequeño caos. 😏",
+  "instructions": "Completa las cinco respuestas para crear la historia. Después puedes probar otras versiones y guardar tu favorita.",
+  "questions": [
+    {"id":"nickname","label":"Un apodo para mí","placeholder":"Por ejemplo: mongolito","maxLength":80},
+    {"id":"place","label":"Un lugar donde acabaríamos juntos","placeholder":"Por ejemplo: la Luna","maxLength":80},
+    {"id":"food","label":"Una comida","placeholder":"Por ejemplo: salchipapas","maxLength":80},
+    {"id":"object","label":"Un objeto inesperado","placeholder":"Por ejemplo: una licuadora","maxLength":80},
+    {"id":"phrase","label":"Una frase de nosotros","placeholder":"Por ejemplo: Tan psicoclown","maxLength":120}
+  ],
+  "variants": [
+    {
+      "id":"antojo",
+      "title":"La misión del antojo",
+      "paragraphs":[
+        "Todo empezó cuando Reina y su {{nickname}} llegaron a {{place}} con una misión clarísima: conseguir {{food}}. Él llevaba un objeto fundamental para el plan: {{object}}. Nadie sabía exactamente para qué.",
+        "—«{{phrase}}» —dijo Reina al verlo improvisar una explicación con demasiada seguridad y muy poca lógica. Él respondió que todo estaba bajo control. Naturalmente, eso fue justo antes de que se perdieran.",
+        "La expedición terminó con hambre, un montón de risas y una nueva anécdota. Y él, que había salido buscando comida, volvió pensando que su parte favorita del viaje había sido estar con ella. ♡"
+      ]
+    },
+    {
+      "id":"cita",
+      "title":"Una cita ligeramente improvisada",
+      "paragraphs":[
+        "Su {{nickname}} anunció que había organizado una cita inolvidable en {{place}}. Reina se ilusionó hasta que él apareció cargando {{object}} y preguntó si alguien sabía dónde vendían {{food}}.",
+        "Ella lo miró, respiró hondo y soltó: «{{phrase}}». Él aseguró que aquel objeto era parte de una sorpresa espectacular. La sorpresa fue descubrir que todavía no había pensado cómo usarlo.",
+        "Al final inventaron su propio plan, se rieron de todo y decidieron que aquella cita sí había sido inolvidable. No por la organización, precisamente, sino por lo bien que lo pasaban juntos. ♡"
+      ]
+    },
+    {
+      "id":"secreto",
+      "title":"El gran plan secreto",
+      "paragraphs":[
+        "Reina recibió una nota misteriosa de su {{nickname}}: «Nos vemos en {{place}}. Trae ganas de aventura». Cuando llegó, encontró una mesa imaginaria, una promesa de {{food}} y {{object}} presidiendo la escena.",
+        "Él explicó que aquello era el comienzo de una tradición importantísima. Reina se echó a reír y respondió: «{{phrase}}». Fue entonces cuando ambos olvidaron el plan original y se pusieron a inventar uno todavía más absurdo.",
+        "Nadie consiguió entender qué estaban celebrando. Ellos tampoco lo tenían muy claro. Pero se quedaron un ratito más, porque a veces el mejor plan es encontrar a alguien con quien disfrutar hasta del caos. ♡"
+      ]
+    }
+  ],
+  "generatedMessage": "Tu historia y tus cinco respuestas quedaron guardadas. Puedes probar otra versión. ♡",
+  "favoriteMessage": "Tu historia favorita quedó guardada y la tarea está cumplida. 🌻",
+  "footnote": "nuestro caos también merece un cuento"
+}

@@ -1,0 +1,14 @@
+.reminder-dialog{width:min(590px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow-y:auto;padding:34px}
+.reminder-dialog h2{font-size:35px}
+.reminder-dialog #dialog-copy{font-size:15px;line-height:1.8;max-width:420px;margin:14px auto 28px}
+.reminder-paper{position:relative;text-align:left;margin:32px 0 27px;padding:31px 30px 29px;background:#fff9e8;border:1px solid #dfd0a4;border-radius:7px;box-shadow:4px 5px 0 #d4c6a133}
+.reminder-paper:before{content:'';position:absolute;top:-10px;left:calc(50% - 40px);width:80px;height:21px;background:#bdc7a37a;border:1px solid #abb88c40;transform:rotate(-3deg)}
+.reminder-eyebrow{font:600 10px/1.6 var(--sans);letter-spacing:1.8px;color:#97814c;margin:0 0 23px}
+.reminder-greeting{font:600 32px/1.3 var(--hand);color:var(--sage);margin:0 0 20px}
+.reminder-message p{font:16px/1.9 var(--sans);color:#555a46;margin:0 0 18px;white-space:pre-line;overflow-wrap:anywhere}
+.reminder-message p:last-child{margin-bottom:0}
+.reminder-message .reminder-pending{font:23px/1.5 var(--hand);color:#90866b;margin:12px 0 5px}
+.reminder-lines{display:grid;gap:0;margin:7px 0 18px}
+.reminder-lines span{display:block;height:29px;border-bottom:1px solid #ddcea64d}
+.reminder-mark{display:block;font:28px/1 var(--serif);text-align:right;color:#b59a54;margin:23px 0 0}
+@media(max-width:650px){.reminder-dialog{padding:30px 20px}.reminder-dialog h2{font-size:30px}.reminder-paper{padding:28px 23px}.reminder-message p{font-size:15px}.reminder-dialog>.primary{width:100%}}

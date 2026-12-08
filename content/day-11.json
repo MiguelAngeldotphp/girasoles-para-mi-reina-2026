@@ -1,0 +1,20 @@
+{
+  "day": 11,
+  "type": "phrase-ranking",
+  "title": "El top 5 de nuestras frases",
+  "intro": "Reina, hay frases que ya tienen un poquito de nosotros. Ahora tú decides cuál merece el primer puesto. 😏",
+  "instructions": "Ordena las frases con las flechas. Arriba va tu favorita; abajo, la que queda en quinto lugar.",
+  "phrases": [
+    {"id":"psicoclown","text":"Tan psicoclown"},
+    {"id":"mongolito","text":"Tan Mongolito"},
+    {"id":"inge","text":"Tan Inge"},
+    {"id":"payaso","text":"Tan Payas@"},
+    {"id":"chipi","text":"Tan chipi"}
+  ],
+  "extraLabel": "¿Me faltó alguna?",
+  "extraPlaceholder": "Escribe otra frase que sea muy de nosotros…",
+  "extraHelp": "Opcional. Esta frase se guardará junto a tu top 5.",
+  "buttonLabel": "Guardar nuestro top 5",
+  "savedMessage": "Nuestro top 5 quedó guardado, Reina. Aquí también se guardan nuestras tonterías. ♡",
+  "footnote": "un idioma que solo nosotros entendemos"
+}

@@ -1,0 +1,27 @@
+{
+  "day": 9,
+  "type": "scratch-admiration",
+  "title": "Tres cosas que admiro de ti",
+  "intro": "Reina, hay cosas tuyas que merecen un girasol propio. Raspa cada tarjeta y descubre tres de ellas. 🌻",
+  "instructions": "Raspa con el dedo o el ratón. También puedes usar el botón debajo de cada tarjeta.",
+  "cards": [
+    {
+      "id":"admiracion-1",
+      "title":"Tu valentía",
+      "text":"Aunque tú a veces digas que no, yo siento que eres una persona muy valiente, Reina. Admiro cómo buscas la manera de afrontar tus problemas, incluso cuando las cosas se ponen difíciles.\n\nA pesar de todo lo que has vivido, sigues intentando ser la mejor versión de ti misma. Esa forma de seguir adelante, de buscar estar mejor y de no dejar de intentarlo es algo que admiro muchísimo de ti. Y sí, eso me encanta. ♡"
+    },
+    {
+      "id":"admiracion-2",
+      "title":"Tu inteligencia y tus ganas de superarte",
+      "text":"Admiro tu inteligencia y esas ganas de seguir superándote. Siento que tienes muy claro lo que quieres lograr y, aunque a veces te gane un poquito la flojera 😏, se nota la pasión que tienes por lo que elegiste.\n\nEstés conmigo o no, estoy seguro de que vas a convertirte en una gran profesional, de muchísimo valor. Creo en todo lo que puedes llegar a hacer.\n\nIncluso en esas cosas que ahora quizá te dan un poquito de vergüenza, como dar conferencias frente a muuuuchísimas personas. Yo sí te imagino ahí, Reina, compartiendo todo lo que sabes. 🌻"
+    },
+    {
+      "id":"admiracion-3",
+      "title":"Tu talento para dormir",
+      "text":"Y esta va un poquito en broma: admiro tu capacidad para dormir. ¿Cómo puedes dormir tantooooo? Jajaja. 😴\n\nMe gustaría poder dormir aunque sea un poquito de todo lo que tú duermes. Pero bueno, supongo que las princesas necesitan descansar bastante para mantener su belleza. Así que tú sigue con tus siestitas, Reina; ya entendí que lo tuyo también es parte de la rutina de una princesa. 👑♡"
+    }
+  ],
+  "closing": "Tres por hoy. Motivos para admirarte, muchos más. ♡",
+  "savedMessage": "Tus tres girasoles quedaron descubiertos y guardados. 🌻",
+  "footnote": "hay tantas cosas bonitas en ti"
+}

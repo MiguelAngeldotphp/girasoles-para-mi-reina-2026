@@ -27,7 +27,7 @@ globalThis.createGirasolBrowserStore = function({storage, key, loadInitial, load
           Object.keys(patch).some(key => !['opened','variables'].includes(key)) ||
           ('opened' in patch && patch.opened !== true) ||
           (variables !== undefined && (!variables || Array.isArray(variables) || typeof variables !== 'object' ||
-            Object.keys(variables).some(key => ['__proto__','constructor','prototype','memoryAnsweredAt','datePlannedAt','quizCompletedAt','quizWager','mysterySolved','mysteryCulprit','mysterySolvedAt','mysteryAttempts','mysteryExhausted'].includes(key))))) fail('Estado inválido.');
+            Object.keys(variables).some(key => ['__proto__','constructor','prototype','memoryAnsweredAt','datePlannedAt','quizCompletedAt','quizWager','mysterySolved','mysteryCulprit','mysterySolvedAt','mysteryAttempts','mysteryExhausted','puzzleMoves','puzzleSolved','puzzleSolvedAt','phraseRankingSaved','phraseRankingSavedAt','storyFavorite','storyGeneratedAt'].includes(key))))) fail('Estado inválido.');
         const dayStatus = globalThis.CalendarSchedule.status(day, instant);
         if (dayStatus === 'future') fail('Esta sorpresa todavía no se puede abrir', undefined, dayStatus);
         const next = await globalThis.GirasolState.update(state, day, patch, instant, loadContent);

@@ -1,0 +1,18 @@
+{
+  "day": 10,
+  "type": "photo-puzzle",
+  "title": "Nuestro recuerdo, pieza a pieza",
+  "intro": "Reina, hoy toca armar un pedacito de nosotros. Nueve piezas y una foto que me encanta compartir contigo. ♡",
+  "size": 3,
+  "image": {
+    "src": "assets/rompecabezas-dia-10.png",
+    "alt": "Nuestra foto juntos frente a un espejo redondo, con orejitas de conejo y de zorro",
+    "width": 554,
+    "height": 514
+  },
+  "instructions": "Toca una pieza y después otra para intercambiarlas. También puedes arrastrarlas. Todas las piezas se pueden mover.",
+  "solvedTitle": "Cada pieza encontró su lugar",
+  "solvedMessage": "Mi pieza favorita siempre vas a ser tú. ♡",
+  "savedMessage": "Foto armada y tarea cumplida. Tu recuerdo quedó guardado. 🌻",
+  "footnote": "contigo, las piezas encajan"
+}

@@ -1,0 +1,29 @@
+.scratch-dialog{width:min(800px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow-y:auto;padding:32px}
+.scratch-dialog h2{font-size:35px}
+.scratch-dialog #dialog-copy{max-width:580px;margin:14px auto;font-size:16px;line-height:1.7}
+.scratch-instructions{font-size:13px;color:var(--muted);margin:18px auto 8px;max-width:520px}
+.scratch-progress{font:24px var(--hand);color:var(--sage);margin:14px 0 22px}
+.scratch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:16px;text-align:center}
+.scratch-card{min-width:0;border:1px solid #d6c9a2;border-radius:13px;overflow:hidden;background:#fffaf0;box-shadow:0 5px 0 #d9ccaa28}
+.scratch-surface{position:relative;min-height:235px;isolation:isolate;background:#fffaf0}
+.scratch-card:not(.is-revealed) .scratch-surface{height:235px;overflow:hidden}
+.scratch-message{padding:23px 18px;overflow-wrap:anywhere}
+.scratch-flower{display:block;font-size:31px;color:#c69535;line-height:1.2}
+.scratch-message h3{font:600 27px/1.2 var(--hand);margin:14px 0 12px;color:var(--sage)}
+.scratch-message p{font:15px/1.75 var(--sans);margin:0;white-space:pre-line}
+.scratch-message .scratch-draft{font-style:italic;color:var(--muted)}
+.scratch-cover{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;border-radius:12px 12px 0 0}
+.scratch-cover[hidden]{display:none}
+.scratch-reveal{width:100%;min-height:46px;padding:12px 8px;border:0;border-top:1px dashed #d6c9a2;background:#f7eed6;color:#665b3c;font-size:12px}
+.scratch-reveal:hover{background:#eee2bd}
+.scratch-reveal:disabled{cursor:wait;opacity:.7}
+.scratch-reveal[hidden]{display:none}
+.scratch-card.is-revealed{border-color:#a6b48d;background:#f1f4e7}
+.scratch-card.is-revealed .scratch-surface{background:#f1f4e7}
+.scratch-saved{display:block;padding:9px;background:#e5ecd7;color:#596e43;font-size:12px;border-top:1px dashed #b7c69f}
+.scratch-saved[hidden]{display:none}
+.scratch-closing{font:25px/1.5 var(--hand);color:var(--sage);margin:25px 0 20px}
+.scratch-closing[hidden]{display:none}
+.scratch-no-canvas:after{content:'✿  Descubre tu girasol';position:absolute;inset:0;display:grid;place-items:center;background:#ebd7a3;color:#77603a;font:25px var(--hand)}
+.scratch-card.is-revealed .scratch-no-canvas:after{display:none}
+@media(max-width:650px){.scratch-dialog{padding:30px 20px}.scratch-dialog h2{font-size:30px}.scratch-grid{grid-template-columns:1fr;gap:20px}.scratch-surface{min-height:220px}.scratch-message{padding:26px 24px}.scratch-dialog>.primary{width:100%}}
