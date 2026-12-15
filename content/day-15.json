@@ -1,0 +1,17 @@
+{
+  "day": 15,
+  "type": "downloadable-illustration",
+  "title": "Reina, Chester y Coco",
+  "intro": "Hoy te guardé un retratito de ustedes tres. Tú, Chester y Coco, rodeados de girasoles. Un pedacito de tu mundo para que lo lleves contigo. 🌻♡",
+  "image": {
+    "src": "assets/reina-chester-coco.png",
+    "alt": "Ilustración de Reina con su cabello largo, lentes redondos y ropa azul, abrazando a Chester, de pelaje gris y canela, y a Coco, de pelaje crema y pañuelo azul, en un jardín de girasoles.",
+    "width": 1536,
+    "height": 1024
+  },
+  "caption": "Reina, Chester y Coco · un pequeño jardín para los tres",
+  "downloadLabel": "Descargar mi ilustración",
+  "downloadName": "Reina-Chester-y-Coco.png",
+  "note": "Puedes guardarla en tu laptop o en tu celular. Es tuya, Reina. ♡",
+  "footnote": "tú y tus dos compañeros de aventuras"
+}
