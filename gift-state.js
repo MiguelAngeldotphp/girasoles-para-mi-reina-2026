@@ -105,6 +105,18 @@ if (day === 13 && patch.variables && ['storyAction','storyAnswers','storyVariant
     patch = {...patch, variables:{storyFavorite:{...story, savedAt:now.toISOString()}, taskCompleted:true}};
   }
 }
+if (day === 14 && patch.variables && 'questionVoucherQuestions' in patch.variables) {
+  const definition = await loadContent(14);
+  const questions = patch.variables.questionVoucherQuestions;
+  if (!Array.isArray(questions) || questions.length !== definition.questionCount ||
+    questions.some(question => typeof question !== 'string' || !question.trim() || question.trim().length > definition.maxLength)) {
+    const error = new Error(`Escribe tus tres preguntas, de 1 a ${definition.maxLength} caracteres cada una, antes de guardar tu vale, Reina.`);
+    error.code = 'INVALID_QUESTION_VOUCHER';
+    throw error;
+  }
+  patch = {...patch,variables:{...patch.variables,questionVoucherQuestions:questions.map(question => question.trim()),
+    questionVoucherSaved:true,questionVoucherSavedAt:gift.variables.questionVoucherSavedAt ?? now.toISOString(),taskCompleted:true}};
+}
 if (day === 4 && patch.variables) {
   const content = await loadContent(4);
   const supplied = 'datePreferences' in patch.variables;

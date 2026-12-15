@@ -1,0 +1,22 @@
+.questions-dialog{width:min(650px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow-y:auto;padding:32px}
+.questions-dialog h2{font-size:34px;max-width:490px;margin:0 auto 18px}
+.questions-dialog #dialog-copy{font-size:16px;line-height:1.75;margin-bottom:24px}
+.questions-ticket{position:relative;background:#f8efd8;border:1px dashed #c6ab6d;border-radius:12px;padding:24px;text-align:left;margin:20px 0 8px;box-shadow:0 5px 18px #8b6e2310}
+.questions-ticket-label{font-size:12px;font-weight:600;letter-spacing:1.4px;color:#8c713e;text-align:center;margin:0 0 18px}
+.questions-promise{font:26px/1.4 var(--hand);font-weight:600;color:#69784c;text-align:center;padding-bottom:22px;margin:0 0 22px;border-bottom:1px dashed #cbb88b}
+.questions-field{margin:0 0 21px}
+.questions-field label{display:block;font-size:16px;font-weight:600;color:#686c4e;margin-bottom:8px}
+.questions-field textarea{display:block;box-sizing:border-box;width:100%;min-height:100px;resize:vertical;border:1px solid #d5c49e;border-radius:8px;background:#fffaf0;color:#454e38;padding:13px 14px;font:16px/1.6 var(--sans)}
+.questions-field textarea::placeholder{color:#958972}
+.questions-field textarea:focus-visible{outline:3px solid #b99a4a88;outline-offset:2px;border-color:#b99a4a}
+.questions-field textarea:disabled{opacity:.65}
+.questions-help{font-size:14px;line-height:1.65;color:#867553;margin:0}
+.questions-saved h3{font:29px/1.3 var(--hand);font-weight:600;color:#64784c;text-align:center;margin:0 0 20px}
+.questions-list{margin:0;padding-left:27px;counter-reset:questions;color:#5c634c}
+.questions-list li{font-size:16px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;padding-left:7px;margin:0 0 18px}
+.questions-list li::marker{color:#9b7c39;font-weight:600}
+.questions-saved-note{font-size:15px;line-height:1.8;color:#777052;border-top:1px dashed #cbb88b;padding-top:20px;margin-top:24px}
+.questions-edit{display:block;margin:12px auto 0;background:none;border:0;padding:10px;color:#6d7953;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.questions-form[hidden],.questions-saved[hidden]{display:none}
+.task-complete[hidden]{display:none}
+@media(max-width:650px){.questions-dialog{padding:30px 20px}.questions-dialog h2{font-size:30px}.questions-ticket{padding:21px 17px}.questions-promise{font-size:25px}.questions-dialog>.primary{width:100%}}

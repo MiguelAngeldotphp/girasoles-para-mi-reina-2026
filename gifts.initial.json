@@ -98,7 +98,11 @@
     "14": {
       "opened": false,
       "openedAt": null,
-      "variables": {}
+      "variables": {
+        "questionVoucherQuestions": [],
+        "questionVoucherSaved": false,
+        "questionVoucherSavedAt": null
+      }
     },
     "15": {
       "opened": false,

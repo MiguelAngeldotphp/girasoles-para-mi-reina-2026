@@ -1,0 +1,18 @@
+{
+  "day": 14,
+  "type": "question-voucher",
+  "title": "Tres preguntas, cero escapatorias",
+  "intro": "Reina, este vale te da derecho a hacerme tres preguntas de lo que tú quieras. Escríbelas aquí y me las harás el día en que nos veamos. 😏",
+  "ticketLabel": "VALE POR TRES RESPUESTAS EN PERSONA",
+  "promise": "Estoy obligado a responder las tres. Si no respondo, tú puedes elegir el castigo que quieras. Trato hecho, Reina. ♡",
+  "questionCount": 3,
+  "maxLength": 600,
+  "labels": ["Tu primera pregunta", "Tu segunda pregunta", "Tu tercera pregunta"],
+  "placeholder": "¿Qué quieres preguntarle a tu Loquito?",
+  "help": "Guarda tus tres preguntas para tenerlas listas cuando nos veamos. Las respuestas te las doy en persona. 😏",
+  "buttonLabel": "Guardar mis tres preguntas",
+  "savedTitle": "Tus preguntas ya tienen cita conmigo",
+  "savedMessage": "Listo, Reina. Tus tres preguntas quedaron guardadas. El día que nos veamos, tú preguntas y yo respondo. Sin escapatorias. 😏♡",
+  "editLabel": "Editar mis preguntas",
+  "footnote": "tres preguntas tuyas, tres respuestas de tu Loquito"
+}
