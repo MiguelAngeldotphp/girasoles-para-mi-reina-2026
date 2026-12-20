@@ -117,6 +117,28 @@ if (day === 14 && patch.variables && 'questionVoucherQuestions' in patch.variabl
   patch = {...patch,variables:{...patch.variables,questionVoucherQuestions:questions.map(question => question.trim()),
     questionVoucherSaved:true,questionVoucherSavedAt:gift.variables.questionVoucherSavedAt ?? now.toISOString(),taskCompleted:true}};
 }
+if (day === 17 && patch.variables && 'dogChatReplies' in patch.variables) {
+  const definition = await loadContent(17);
+  const incoming = patch.variables.dogChatReplies;
+  const previous = gift.variables.dogChatReplies ?? {};
+  const invalid = message => { const error = new Error(message); error.code = 'INVALID_DOG_CHAT'; throw error; };
+  const valid = replies => replies && typeof replies === 'object' && !Array.isArray(replies) &&
+    Object.keys(replies).every(id => definition.stages.some(stage => stage.id === id && stage.replies.some(reply => reply.id === replies[id])));
+  if (!valid(incoming) || !valid(previous)) invalid('No pudimos guardar esa respuesta. Actualiza el progreso y vuelve a intentarlo.');
+  for (const id of Object.keys(incoming)) if (id in previous && incoming[id] !== previous[id]) {
+    invalid('Esa parte de la conversación ya está guardada. Actualiza el progreso para continuar.');
+  }
+  const replies = {...previous,...incoming};
+  let gap = false;
+  for (const stage of definition.stages) {
+    if (!(stage.id in replies)) gap = true;
+    else if (gap) invalid('Chester y Coco todavía no llegaron a esa parte de la conversación.');
+  }
+  const complete = definition.stages.every(stage => stage.id in replies);
+  patch = {...patch,variables:{...patch.variables,dogChatReplies:replies,dogChatCompleted:complete,
+    dogChatCompletedAt:complete ? gift.variables.dogChatCompletedAt ?? now.toISOString() : null,
+    ...(complete ? {taskCompleted:true} : {})}};
+}
 if (day === 4 && patch.variables) {
   const content = await loadContent(4);
   const supplied = 'datePreferences' in patch.variables;

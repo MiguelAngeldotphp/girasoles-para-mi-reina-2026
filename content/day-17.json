@@ -1,0 +1,50 @@
+{
+  "day": 17,
+  "type": "dog-chat",
+  "title": "Chester y Coco tomaron el control",
+  "intro": "Hoy el girasol está en otras patas. Ariana, Chester y Coco tienen algo que decirte. 🐾",
+  "header": "Chester y Coco",
+  "subtitle": "Chester saluda. Coco supervisa.",
+  "completion": "Calendario devuelto. Misión cumplida. 🐾",
+  "footnote": "un girasol de Miguel, con supervisión perruna",
+  "stages": [
+    {
+      "id": "saludo",
+      "messages": [
+        {"speaker":"chester","text":"¡Ariana, holaaa! Miguel nos dejó encargados del girasol de hoy. 🐾"},
+        {"speaker":"coco","text":"Yo vine para asegurarme de que aquí te traten como mereces. Tengo todo vigilado."},
+        {"speaker":"chester","text":"Tranquilo, Coco. Primero saludamos. Después haces tu inspección. 😌"}
+      ],
+      "replies": [
+        {"id":"traman","text":"¿Qué están tramando ustedes dos? 😂","messages":[{"speaker":"chester","text":"Miguel nos encargó una misión. Yo puse mi mejor cara de buena gente."},{"speaker":"coco","text":"Y yo revisé que fuera una misión digna de Ariana. Alguien tenía que hacerlo."}]},
+        {"id":"permiso","text":"¿Miguel sabe que están usando su página?","messages":[{"speaker":"chester","text":"Nos dejó un espacio y nos emocionamos un poquito. ¡Es nuestra primera visita oficial!"},{"speaker":"coco","text":"La página será de Miguel, pero la prioridad es Ariana. Eso lo tengo clarísimo."}]},
+        {"id":"escucho","text":"Los escucho, pero pórtense bien. 😏","messages":[{"speaker":"chester","text":"¡Por supuesto! Aquí venimos con buenas intenciones y muchas ganas de saludar."},{"speaker":"coco","text":"Yo me porto bien. Solo necesito comprobar un par de cosas primero."}]}
+      ]
+    },
+    {
+      "id": "protector",
+      "messages": [
+        {"speaker":"coco","text":"Pregunta importante, Ariana: ¿Miguel te está tratando bien? 👀"},
+        {"speaker":"chester","text":"Coco tiene activado el modo protector. Yo digo que le demos un poquito de confianza a Miguel."}
+      ],
+      "replies": [
+        {"id":"tranquilo","text":"Sí, puedes bajar la guardia un ratito. 🤎","messages":[{"speaker":"coco","text":"Un ratito. Pero con un ojo abierto, por si acaso."},{"speaker":"chester","text":"¿Ves? Ahora podemos seguir tranquilos. Yo ya estaba listo para hacer amigos."}]},
+        {"id":"evaluacion","text":"Se está ganando mi aprobación. 😏","messages":[{"speaker":"coco","text":"Perfecto. Evaluación permanente. Que Miguel no se me confíe."},{"speaker":"chester","text":"Yo creo que va por buen camino. Aunque con Coco de supervisor nadie se relaja del todo. 😂"}]},
+        {"id":"miguel","text":"Eso se lo preguntamos a Miguel. 😂","messages":[{"speaker":"coco","text":"Me parece justo. Que venga y responda. Yo me siento al lado de Ariana."},{"speaker":"chester","text":"¡Yo lo recibo! Pero primero terminemos la misión, que todavía tenemos un mensajito para ella."}]}
+      ]
+    },
+    {
+      "id": "mensaje",
+      "messages": [
+        {"speaker":"chester","text":"Miguel nos pidió entregarte esto: «Ariana, me encanta ese pequeño mundo tuyo. Y Chester y Coco también tienen un lugar en él. Este girasol es para ustedes tres». ♡"},
+        {"speaker":"coco","text":"Mensaje aprobado. Pero que quede claro: a Ariana la cuidamos entre todos."},
+        {"speaker":"chester","text":"Bueno, misión cumplida. ¿Ya podemos pedir caricias por nuestros servicios? 🐾"}
+      ],
+      "replies": [
+        {"id":"caricias","text":"Caricias para los dos. 🐾","messages":[{"speaker":"chester","text":"¡Yo ya estoy listo! Sabía que esta visita iba a terminar bien."},{"speaker":"coco","text":"Acepto. Y después vuelvo a mi puesto al lado de Ariana."}]},
+        {"id":"premios","text":"Miguel les debe unos premios. 😂","messages":[{"speaker":"coco","text":"Que conste por escrito. La protección de Ariana se toma muy en serio."},{"speaker":"chester","text":"Por fin una propuesta con la que estamos completamente de acuerdo. Gracias, Ariana. 🤎"}]},
+        {"id":"gracias","text":"Gracias, mis dos compañeros. 🤎","messages":[{"speaker":"chester","text":"Siempre es bonito estar contigo, Ariana. ¡Y conocer a quien te hace sonreír!"},{"speaker":"coco","text":"Yo me quedo cerquita de ti. Miguel, sigue cuidándola. Estoy mirando. 👀🤎"}]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+.dog-chat-dialog{width:min(670px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow-y:auto;padding:32px}
+.dog-chat-dialog>.dialog-flower{display:none}.dog-chat-dialog>#dialog-day{margin:8px 0 17px}
+.dog-chat-dialog h2{font-size:33px;max-width:500px;margin:0 auto 14px}
+.dog-chat-dialog #dialog-copy{font-size:16px;line-height:1.7;margin-bottom:22px}
+.dog-chat{border:1px solid #d6d4b9;border-radius:13px;overflow:hidden;background:#eeecdf;text-align:left;box-shadow:0 5px 24px #7366400d}
+.dog-chat-header{display:flex;align-items:center;gap:14px;background:#e0e6d0;padding:16px 18px;border-bottom:1px solid #cbd2b9}
+.dog-chat-header h3{font:25px/1.2 var(--hand);font-weight:600;color:#4f6340;margin:0 0 4px}.dog-chat-header p{font-size:13px;line-height:1.5;color:#6e765b;margin:0}
+.dog-chat-portraits{display:flex;flex:0 0 auto;padding-right:4px}.dog-chat-portraits .dog-avatar{width:45px;height:45px}.dog-chat-portraits .dog-avatar+.dog-avatar{margin-left:-10px;box-shadow:0 0 0 3px #e0e6d0}
+.dog-avatar{display:block;width:35px;height:35px;flex:0 0 auto;border:1px solid #c0aa82;border-radius:50%;background-color:#eddbac;background-image:url('assets/reina-chester-coco.png');background-size:600% auto;background-repeat:no-repeat}
+.avatar-chester{background-position:37% 62%}.avatar-coco{background-position:62% 56%;border-color:#9cacbd}
+.dog-chat-messages{max-height:350px;overflow-y:auto;overscroll-behavior:contain;padding:20px 16px 6px;scrollbar-width:thin;scrollbar-color:#c8cbb5 transparent}
+.dog-chat-messages:focus-visible{outline:3px solid #b8a36f;outline-offset:-3px}
+.dog-message{display:flex;gap:9px;align-items:flex-end;margin-bottom:15px}
+.dog-bubble{max-width:calc(100% - 50px);background:#fffaf0;border:1px solid #dfd7bf;border-radius:12px 12px 12px 3px;padding:11px 14px;color:#5b604b;overflow-wrap:anywhere}
+.dog-speaker{display:block;font-size:13px;font-weight:600;color:#8c724a;margin-bottom:3px}.from-coco .dog-speaker{color:#667f91}
+.dog-bubble p{font-size:15px;line-height:1.7;white-space:pre-wrap;margin:0}
+.from-ariana{justify-content:flex-end}.from-ariana .dog-bubble{background:#dfe7ce;border-color:#c3ceb0;border-radius:12px 12px 3px 12px}.from-ariana .dog-speaker{color:#64754e}
+.dog-chat-typing{font-size:13px;color:#83816c;margin:0;padding:5px 20px 14px;font-style:italic}
+.dog-chat-choices{padding:4px 16px 16px}.dog-chat-choices:empty{padding:0}.dog-chat-prompt{font-size:13px;color:#787b60;text-align:center;margin:7px 0 12px}
+.dog-chat-reply{display:block;width:100%;border:1px solid #c5cdb0;border-radius:8px;background:#fbf8ec;color:#586d44;font-size:14px;line-height:1.5;padding:12px 13px;margin:8px 0 0;text-align:left;transition:background .15s}
+.dog-chat-reply:hover:enabled{background:#e7edd8}.dog-chat-reply:disabled{opacity:.65;cursor:wait}
+.dog-chat-done{font:24px/1.4 var(--hand);color:#6a7c50;text-align:center;padding:18px 15px;margin:0;background:#e5ead6;border-top:1px dashed #c5cdb0}
+.dog-chat-typing[hidden],.dog-chat-done[hidden]{display:none}
+.dog-chat-dialog>#keep{margin-top:23px}
+@media(max-width:650px){.dog-chat-dialog{padding:29px 18px}.dog-chat-dialog h2{font-size:29px}.dog-chat-header{padding:14px 13px;gap:11px}.dog-chat-header h3{font-size:24px}.dog-chat-messages{max-height:310px;padding:16px 11px 4px}.dog-bubble{padding:10px 12px}.dog-bubble p{font-size:14px}.dog-chat-choices{padding:4px 12px 14px}.dog-chat-dialog>#keep{width:100%}}
