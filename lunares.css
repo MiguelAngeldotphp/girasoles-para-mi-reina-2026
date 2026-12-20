@@ -1,0 +1,24 @@
+.lunares-dialog{width:min(860px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow-y:auto;padding:30px;background:#182442;color:#f5e9c8;border-color:#3a4864;box-shadow:0 25px 100px #09112480}
+.lunares-dialog>.dialog-flower{display:none}.lunares-dialog>#dialog-day{color:#cbb789;margin:8px 0 16px}
+.lunares-dialog .close{color:#d8cda9}.lunares-dialog h2{font-size:37px;color:#f6e5b7;margin:0 0 15px}
+.lunares-dialog #dialog-copy{font-size:16px;line-height:1.8;color:#d4d2cf;max-width:610px;margin:0 auto 24px}
+.lunares-scene{position:relative;overflow:hidden;border-radius:11px;border:1px solid #ad975b59;background:#17233b;isolation:isolate}
+.lunares-scene img{display:block;width:100%;height:auto;aspect-ratio:3/2}
+.lunares-point{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:48px;height:48px;border:0;padding:0;background:transparent;color:#ffeaa7;cursor:pointer;z-index:1}
+.lunares-point::before{content:'';position:absolute;inset:11px;border-radius:50%;border:1px solid #ffe7a175;box-shadow:0 0 18px #ffd76d88;background:#f5d58b0b;animation:lunares-pulse 3s ease-in-out infinite;animation-delay:inherit}
+.lunares-point span{font-size:22px;text-shadow:0 0 7px #fff6ca,0 0 19px #ffdd73}
+.lunares-point[aria-expanded=true]::before{border-color:#ffefb8;background:#f8d77a33}.lunares-point:focus-visible{outline:2px solid #f9d987;outline-offset:0;border-radius:50%}
+.lunares-hint{font:22px var(--hand);color:#cabb95;margin:12px 0 21px}
+.lunares-note{position:relative;background:#24334e;border:1px solid #a9976666;border-radius:10px;padding:18px 34px;margin:0 0 23px;text-align:left}
+.lunares-note h3{font:25px var(--hand);color:#efd797;margin:0 0 8px}.lunares-note p{font-size:16px;line-height:1.8;white-space:pre-wrap;margin:0;color:#ece5d1;overflow-wrap:anywhere}
+.lunares-note.is-pending p{font-style:italic;color:#c0bcae}.lunares-note-close{position:absolute;top:7px;right:9px;border:0;background:none;color:#c8bb92;font-size:24px;width:30px;height:30px}
+.lunares-music{display:flex;align-items:center;gap:16px;padding:17px 19px;margin-bottom:22px;background:#24324c;border:1px solid #56607588;border-radius:11px;text-align:left}
+.lunares-disc{display:grid;place-items:center;width:53px;height:53px;flex:0 0 53px;border:1px solid #897a59;border-radius:50%;background:repeating-radial-gradient(circle,#151f31 0 3px,#2b3548 4px 5px);font-size:24px;color:#e7cf97}
+.lunares-song-info{flex:1}.lunares-song-info h3{font:27px/1.2 var(--serif);margin:0 0 5px;color:#f0dfb4}.lunares-song-info p{font-size:14px;margin:0;color:#b4bac4}
+.lunares-play{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border:1px solid #dec68e;border-radius:7px;background:#e4cd94;color:#25314a;font-size:14px;font-weight:600;min-height:43px;text-decoration:none}
+.lunares-play:hover{background:#f0ddaa}.lunares-play:focus-visible{outline:2px solid #ffefb8;outline-offset:4px}
+.lunares-dialog>#keep{background:transparent;border-color:#9d987e;color:#e4d5ad}.lunares-dialog>#keep:hover{background:#293550}.lunares-dialog .dialog-foot{color:#bdae8c}
+.lunares-note[hidden]{display:none}
+@keyframes lunares-pulse{0%,100%{opacity:.65;scale:.86}50%{opacity:1;scale:1.15}}
+@media(max-width:650px){.lunares-dialog{padding:29px 17px}.lunares-dialog h2{font-size:32px}.lunares-dialog #dialog-copy{font-size:15px}.lunares-music{padding:15px 13px;gap:11px;flex-wrap:wrap}.lunares-disc{width:45px;height:45px;flex-basis:45px}.lunares-play{font-size:13px;padding:11px 13px}.lunares-note{padding:17px 28px 17px 20px}.lunares-dialog>#keep{width:100%}}
+@media(prefers-reduced-motion:reduce){.lunares-point::before{animation:none}}

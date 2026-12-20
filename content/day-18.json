@@ -1,0 +1,26 @@
+{
+  "day": 18,
+  "type": "lunares-night",
+  "draft": false,
+  "title": "Lunares, contigo",
+  "intro": "Ariana, esta canción ya te la dediqué una vez. Hoy quería dejarte aquí lo que estaba pensando cuando lo hice.",
+  "image": {
+    "src": "assets/lunares-ariana-miguel.png",
+    "alt": "Ariana y Miguel, con sus personajes de la portada, sentados de la mano entre girasoles bajo un cielo azul nocturno, estrellas y una luna creciente.",
+    "width": 1536,
+    "height": 1024
+  },
+  "hint": "Toca las tres luces del cielo. ✨",
+  "pendingLabel": "Mensaje pendiente",
+  "points": [
+    {"id":"luz-1","label":"Luz 1","x":23,"y":24,"message":"Escondes una inmensidad, probablemente sin saber."},
+    {"id":"luz-2","label":"Luz 2","x":50,"y":16,"message":"Está muy oscuro y no llevo linterna, pero escucho tu voz y veo todo con claridad."},
+    {"id":"luz-3","label":"Luz 3","x":74,"y":37,"message":"Haces que todo esté bien, logras que un momento se marque. Lo bueno está en todas partes, como lunares en tu piel."}
+  ],
+  "song": {
+    "title":"Lunares",
+    "artist":"Jaze",
+    "url":"https://www.youtube.com/watch?v=vYyD1PUQYys"
+  },
+  "footnote": "de Miguel, para Ariana"
+}

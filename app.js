@@ -16,7 +16,7 @@ const themes = [
  ['Reina, Chester y Coco','Un retratito de ustedes tres, rodeados de girasoles.','▧','para guardar'],
  ['Beso Francés','','♡','para ti'],
  ['Chester y Coco tomaron el control','Hoy el girasol está en otras patas.','🐾','tienen un mensaje'],
- ['Tú y yo, a prueba','Un pequeño test para descubrir cuánto nos conocemos.','?','¿cuánto sabes?'],
+ ['Lunares, contigo','Una canción y un cielo para Ariana.','☾','para escuchar'],
  ['Una peli contigo','Una invitación para elegir película y compartir sofá.','☆','nuestro plan'],
  ['Gracias por…','Un lugar para agradecerte algo de corazón.','♡','por ser tú'],
  ['Sigue las pistas','Una adivinanza que llevará a una pequeña sorpresa.','✧','casi, casi'],
@@ -25,7 +25,7 @@ const themes = [
  ['Mi regalo eres tú','El último día guardará el detalle más especial de todos.','✿','el gran día']
 ];
 const schedule = globalThis.CalendarSchedule;
-let opened = new Set(), giftState, serverClock, busy = false, dayOne, dayTwo, dayThree, dayFour, dayFive, daySix, daySeven, dayEight, dayNine, dayTen, dayEleven, dayTwelve, dayThirteen, dayFourteen, dayFifteen, daySixteen, daySeventeen, quizAdvance, mysteryCheck, scratchCleanup, puzzleCleanup, rankingControls, storyControls, questionControls, dogChatControls;
+let opened = new Set(), giftState, serverClock, busy = false, dayOne, dayTwo, dayThree, dayFour, dayFive, daySix, daySeven, dayEight, dayNine, dayTen, dayEleven, dayTwelve, dayThirteen, dayFourteen, dayFifteen, daySixteen, daySeventeen, dayEighteen, quizAdvance, mysteryCheck, scratchCleanup, puzzleCleanup, rankingControls, storyControls, questionControls, dogChatControls, lunaresControls;
 function now() {
   return serverClock ? new Date(serverClock.time + performance.now() - serverClock.received) : new Date();
 }
@@ -87,7 +87,7 @@ function hasMemoryAnswer() {
 }
 function syncTaskButton() {
   const button = document.querySelector('#complete-day');
-  button.hidden = [14,16,17].includes(selected);
+  button.hidden = [14,16,17,18].includes(selected);
   const completed = giftState?.days?.[String(selected)]?.variables?.taskCompleted === true;
   button.textContent = completed ? '✓ Tarea cumplida' : 'Marcar tarea cumplida ✓';
   button.disabled = completed;
@@ -610,12 +610,13 @@ async function showDay(day) {
   if (day === 15 && !dayFifteen) dayFifteen = await api('/content/day-15.json');
   if (day === 16 && !daySixteen) daySixteen = await api('/content/day-16.json');
   if (day === 17 && !daySeventeen) daySeventeen = await api('/content/day-17.json');
+  if (day === 18 && !dayEighteen) dayEighteen = await api('/content/day-18.json');
   await updateGift(day, {opened:true});
   notify();
   notify('', false, '#gift-save-status');
   document.querySelector('#dialog-day').textContent = `DÍA ${String(day).padStart(2, '0')} · DICIEMBRE`;
-  document.querySelector('#dialog-title').textContent = day === 1 ? dayOne.title : day === 2 ? dayTwo.title : day === 3 ? dayThree.title : day === 4 ? dayFour.title : day === 5 ? dayFive.title : day === 6 ? daySix.title : day === 7 ? daySeven.title : day === 8 ? dayEight.title : day === 9 ? dayNine.title : day === 10 ? dayTen.title : day === 11 ? dayEleven.title : day === 12 ? dayTwelve.title : day === 13 ? dayThirteen.title : day === 14 ? dayFourteen.title : day === 15 ? dayFifteen.title : day === 16 ? daySixteen.title : day === 17 ? daySeventeen.title : themes[day - 1][0];
-  document.querySelector('#dialog-copy').textContent = [1, 3, 7, 16].includes(day) ? '' : day === 2 ? dayTwo.intro : day === 4 ? dayFour.intro : day === 5 ? dayFive.intro : day === 6 ? daySix.intro : day === 8 ? dayEight.intro : day === 9 ? dayNine.intro : day === 10 ? dayTen.intro : day === 11 ? dayEleven.intro : day === 12 ? dayTwelve.intro : day === 13 ? dayThirteen.intro : day === 14 ? dayFourteen.intro : day === 15 ? dayFifteen.intro : day === 17 ? daySeventeen.intro : themes[day - 1][1];
+  document.querySelector('#dialog-title').textContent = day === 1 ? dayOne.title : day === 2 ? dayTwo.title : day === 3 ? dayThree.title : day === 4 ? dayFour.title : day === 5 ? dayFive.title : day === 6 ? daySix.title : day === 7 ? daySeven.title : day === 8 ? dayEight.title : day === 9 ? dayNine.title : day === 10 ? dayTen.title : day === 11 ? dayEleven.title : day === 12 ? dayTwelve.title : day === 13 ? dayThirteen.title : day === 14 ? dayFourteen.title : day === 15 ? dayFifteen.title : day === 16 ? daySixteen.title : day === 17 ? daySeventeen.title : day === 18 ? dayEighteen.title : themes[day - 1][0];
+  document.querySelector('#dialog-copy').textContent = [1, 3, 7, 16].includes(day) ? '' : day === 2 ? dayTwo.intro : day === 4 ? dayFour.intro : day === 5 ? dayFive.intro : day === 6 ? daySix.intro : day === 8 ? dayEight.intro : day === 9 ? dayNine.intro : day === 10 ? dayTen.intro : day === 11 ? dayEleven.intro : day === 12 ? dayTwelve.intro : day === 13 ? dayThirteen.intro : day === 14 ? dayFourteen.intro : day === 15 ? dayFifteen.intro : day === 17 ? daySeventeen.intro : day === 18 ? dayEighteen.intro : themes[day - 1][1];
   dialog.classList.toggle('letter-dialog', [1, 3, 7].includes(day));
   dialog.classList.toggle('notes-dialog', day === 2);
   dialog.classList.toggle('date-dialog', day === 4);
@@ -631,6 +632,7 @@ async function showDay(day) {
   dialog.classList.toggle('portrait-dialog', day === 15);
   dialog.classList.toggle('ticket-dialog', day === 16);
   dialog.classList.toggle('dog-chat-dialog', day === 17);
+  dialog.classList.toggle('lunares-dialog', day === 18);
   const content = document.querySelector('#gift-content');
   content.replaceChildren();
   if (day === 1) {
@@ -819,6 +821,8 @@ async function showDay(day) {
         } finally { busy = false; }
       }
     });
+  } else if (day === 18) {
+    lunaresControls = globalThis.buildGirasolLunares(content,dayEighteen);
   } else {
     const placeholder = document.createElement('div');
     placeholder.className = 'placeholder';
@@ -828,7 +832,7 @@ async function showDay(day) {
   if (![2, 4, 6, 8, 9, 10, 11, 13, 14, 17].includes(day)) document.querySelector('#keep').textContent = day === 1
     ? hasMemoryAnswer() ? 'Volver al jardín ♡' : `${dayOne.buttonLabel} ♡`
     : day === 3 ? `${dayThree.buttonLabel} ♡` : day === 5 ? `${dayFive.buttonLabel} ♡` : day === 7 ? `${daySeven.buttonLabel} ♡` : 'Volver al jardín ♡';
-  document.querySelector('#gift-foot').textContent = day === 1 ? 'el primero de muchos pequeños detalles' : day === 2 ? 'cinco por hoy, muchas más por descubrir' : day === 3 ? dayThree.footnote : day === 4 ? dayFour.footnote : day === 5 ? dayFive.footnote : day === 6 ? daySix.footnote : day === 7 ? daySeven.footnote : day === 8 ? dayEight.footnote : day === 9 ? dayNine.footnote : day === 10 ? dayTen.footnote : day === 11 ? dayEleven.footnote : day === 12 ? dayTwelve.footnote : day === 13 ? dayThirteen.footnote : day === 14 ? dayFourteen.footnote : day === 15 ? dayFifteen.footnote : day === 16 ? '' : day === 17 ? daySeventeen.footnote : 'un detalle pensado para ti';
+  document.querySelector('#gift-foot').textContent = day === 1 ? 'el primero de muchos pequeños detalles' : day === 2 ? 'cinco por hoy, muchas más por descubrir' : day === 3 ? dayThree.footnote : day === 4 ? dayFour.footnote : day === 5 ? dayFive.footnote : day === 6 ? daySix.footnote : day === 7 ? daySeven.footnote : day === 8 ? dayEight.footnote : day === 9 ? dayNine.footnote : day === 10 ? dayTen.footnote : day === 11 ? dayEleven.footnote : day === 12 ? dayTwelve.footnote : day === 13 ? dayThirteen.footnote : day === 14 ? dayFourteen.footnote : day === 15 ? dayFifteen.footnote : day === 16 ? '' : day === 17 ? daySeventeen.footnote : day === 18 ? dayEighteen.footnote : 'un detalle pensado para ti';
   if (day === 1 && hasMemoryAnswer()) notify(dayOne.savedMessage, false, '#gift-save-status');
   dialog.showModal();
   } catch (error) {
@@ -853,6 +857,7 @@ for (const modal of [dialog, guardian]) {
       storyControls?.dispose(); storyControls = undefined;
       questionControls?.dispose(); questionControls = undefined;
       dogChatControls?.dispose(); dogChatControls = undefined;
+      lunaresControls?.dispose(); lunaresControls = undefined;
     }
     if (!dialog.open && !guardian.open) grid.querySelector(`[data-day="${selected}"]`)?.focus();
   });
