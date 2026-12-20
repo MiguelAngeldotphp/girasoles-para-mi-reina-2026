@@ -1,5 +1,5 @@
 globalThis.buildGirasolHug = function(content, definition, {getState,save,report}) {
-  let disposed = false, frame, startedAt = 0, startProgress = 0, saving = false, ignorePointerClick = false;
+  let disposed = false, frame, startedAt = 0, startProgress = 0, saving = false, activeInput;
   let progress = getState().taskCompleted === true ? 1 : 0;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function element(tag,text,className) {
@@ -38,19 +38,24 @@ globalThis.buildGirasolHug = function(content, definition, {getState,save,report
   content.append(root);
 
   function render() {
-    root.style.setProperty('--hug-progress',String(progress));
+    root.style.setProperty('--hug-progress',String(reducedMotion && progress < 1 ? 0 : progress));
     root.classList.toggle('is-hugged',progress >= 1);
     stage.setAttribute('aria-label',progress >= 1 ? 'Ariana y Miguel abrazándose entre girasoles.' : 'Los personajes de Ariana y Miguel se acercan para abrazarse.');
     const saved = getState().taskCompleted === true;
     button.setAttribute('aria-label',progress >= 1 ? saved ? 'Dar otro abrazo' : 'Guardar mi abrazo' : 'Dar un abrazo');
     button.disabled = saving;
-    instruction.textContent = progress >= 1 ? saved ? 'Este abrazo se queda contigo. ♡' : 'Ya estamos cerquita. ♡' : definition.instruction;
+    instruction.textContent = progress >= 1 ? saved ? definition.repeatInstruction : 'Ya estamos cerquita. ♡' : definition.instruction;
     note.hidden = progress < 1;
   }
-  function stop() {
+  function stop(reset = false) {
     cancelAnimationFrame(frame);
     frame = undefined;
+    activeInput = undefined;
     root.classList.remove('is-holding');
+    if (reset && progress < 1) {
+      progress = getState().taskCompleted === true ? 1 : 0;
+      render();
+    }
   }
   async function finish() {
     stop();
@@ -66,7 +71,7 @@ globalThis.buildGirasolHug = function(content, definition, {getState,save,report
       if (!disposed) status.textContent = 'Tu abrazo quedó guardado. ♡';
     } catch (error) {
       if (!disposed) {
-        status.textContent = 'Toca el corazón para intentar guardarlo otra vez.';
+        status.textContent = 'Vuelve a presionar el corazón para intentar guardarlo otra vez.';
         report(error.message,true);
       }
     } finally {
@@ -78,7 +83,6 @@ globalThis.buildGirasolHug = function(content, definition, {getState,save,report
     if (disposed || saving || frame !== undefined) return;
     if (progress >= 1 && getState().taskCompleted !== true) { finish(); return; }
     if (progress >= 1) { progress = 0; status.textContent = ''; render(); }
-    if (reducedMotion) { finish(); return; }
     startProgress = progress;
     startedAt = performance.now();
     root.classList.add('is-holding');
@@ -91,26 +95,38 @@ globalThis.buildGirasolHug = function(content, definition, {getState,save,report
     }
     frame = requestAnimationFrame(tick);
   }
-  // A tap, keyboard activation or assistive click also gives the full hug.
-  // Holding lets her see the characters approach under her finger.
+  function release() { stop(true); }
+  // Only a continuous press completes the hug. A click never starts a timer.
   button.addEventListener('pointerdown',event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    ignorePointerClick = false;
+    if (!event.isPrimary || event.button !== 0 || activeInput || saving) return;
+    event.preventDefault();
+    button.focus({preventScroll:true});
     button.setPointerCapture(event.pointerId);
+    activeInput = 'pointer';
     start();
   });
-  button.addEventListener('pointerup',() => { ignorePointerClick = progress >= 1; stop(); });
-  button.addEventListener('pointercancel',stop);
-  button.addEventListener('lostpointercapture',stop);
-  button.addEventListener('click',() => {
-    if (ignorePointerClick) { ignorePointerClick = false; return; }
+  for (const eventName of ['pointerup','pointercancel','lostpointercapture']) {
+    button.addEventListener(eventName,() => { if (activeInput === 'pointer') release(); });
+  }
+  button.addEventListener('contextmenu',event => event.preventDefault());
+  button.addEventListener('keydown',event => {
+    if (![' ','Enter'].includes(event.key)) return;
+    event.preventDefault();
+    if (event.repeat || activeInput || saving) return;
+    activeInput = 'keyboard';
     start();
   });
-  window.addEventListener('blur',stop);
+  button.addEventListener('keyup',event => {
+    if (![' ','Enter'].includes(event.key)) return;
+    event.preventDefault();
+    if (activeInput === 'keyboard') release();
+  });
+  button.addEventListener('blur',release);
+  window.addEventListener('blur',release);
   render();
   return {dispose:() => {
     disposed = true;
     stop();
-    window.removeEventListener('blur',stop);
+    window.removeEventListener('blur',release);
   }};
 };

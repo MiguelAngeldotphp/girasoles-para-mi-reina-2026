@@ -10,7 +10,7 @@
 .hug-flowers span{font-size:clamp(25px,6vw,43px);filter:saturate(.8)}.hug-flowers span:nth-child(even){font-size:clamp(19px,5vw,32px)}
 .hug-floating-hearts{position:absolute;top:10%;left:0;right:0;text-align:center;font:32px var(--hand);letter-spacing:12px;color:#be8866;opacity:0;transition:opacity .6s,transform .6s;transform:translateY(9px)}.is-hugged .hug-floating-hearts{opacity:1;transform:translateY(0)}
 .hug-instruction{font:25px/1.25 var(--hand);color:#8c7757;margin:17px 0 13px}
-.hug-heart{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;border:1px solid #d6b17d;padding:5px;margin:0 auto;background:conic-gradient(#bc9050 calc(var(--hug-progress,0) * 1turn),#eee0c4 0);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 4px 15px #9f7f3b14;color:#b37d59}
+.hug-heart{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;border:1px solid #d6b17d;padding:5px;margin:0 auto;background:conic-gradient(#bc9050 calc(var(--hug-progress,0) * 1turn),#eee0c4 0);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 4px 15px #9f7f3b14;color:#b37d59}
 .hug-heart span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff9ed;font:34px/1 var(--sans);pointer-events:none}.hug-heart:hover span{background:#fff2d7}.hug-heart:disabled{cursor:wait;opacity:.7}.is-holding .hug-heart span{transform:scale(.94)}
 .hug-status{font-size:14px;color:#8a765a;margin:10px 0 0}.hug-status:empty{display:none}
 .hug-message{border-top:1px solid #e4d3b3;margin:23px 0 0;padding:20px 9px 0;font:27px/1.45 var(--hand);color:#7c6144;text-wrap:pretty}.hug-message[hidden]{display:none}

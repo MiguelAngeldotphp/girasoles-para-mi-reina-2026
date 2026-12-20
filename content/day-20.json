@@ -3,7 +3,8 @@
   "type": "distance-hug",
   "title": "Un abrazo a distancia",
   "intro": "Un poquito más cerca, incluso desde aquí.",
-  "instruction": "Mantén pulsado el corazón para acercarnos.",
+  "instruction": "Mantén pulsado el corazón hasta que nos abracemos.",
+  "repeatInstruction": "Mantén pulsado para otro abrazo. ♡",
   "message": "Por si hoy te hace falta uno de mis abrazos, te dejé este aquí. Puedes volver por él las veces que quieras.",
   "image": "assets/abrazo-ariana-miguel.png",
   "footnote": "de Miguel, para Ariana"
