@@ -16,4 +16,9 @@
 .outing-ticket-dialog .beso-ticket-redeem{color:#74805d}.outing-ticket-dialog .beso-ticket-flower{color:#b28c38}
 .outing-ticket-dialog .beso-ticket-stub{border-left-color:#a4af8e}.outing-ticket-dialog .beso-ticket-stub p{color:#687950}
 .outing-ticket-dialog .beso-ticket::before{border-right-color:#b3bda0}.outing-ticket-dialog .beso-ticket::after{border-left-color:#b3bda0}
+.skincare-ticket-dialog .beso-ticket{background:#eee5ef;border-color:#c4afc6;box-shadow:0 8px 24px #8e6f9617}
+.skincare-ticket-dialog .beso-ticket-main{outline-color:#baa5bd88}.skincare-ticket-dialog .beso-ticket h3{color:#795e7e}
+.skincare-ticket-dialog .beso-ticket-redeem{color:#947b96}.skincare-ticket-dialog .beso-ticket-flower{color:#b18a42}
+.skincare-ticket-dialog .beso-ticket-stub{border-left-color:#b69db9}.skincare-ticket-dialog .beso-ticket-stub p{color:#8a6c8f}
+.skincare-ticket-dialog .beso-ticket::before{border-right-color:#c4afc6}.skincare-ticket-dialog .beso-ticket::after{border-left-color:#c4afc6}
 @media(max-width:650px){.ticket-dialog{padding:64px 20px 35px}.beso-ticket{grid-template-columns:minmax(0,1fr) 56px;min-height:235px}.beso-ticket-main{padding:27px 20px}.beso-ticket h3{font-size:43px}.beso-ticket-redeem{font-size:23px}.beso-ticket-stub p{font-size:12px;letter-spacing:2px}}
