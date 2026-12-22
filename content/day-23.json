@@ -1,0 +1,17 @@
+{
+  "day": 23,
+  "type": "year-reflection",
+  "title": "Tu año, con tus palabras",
+  "intro": "Ariana, hoy este girasol es un espacio para ti. Tómate un ratito para contar cómo te sientes y cómo has vivido este año. Puedes explayarte con calma, a tu manera.",
+  "help": "Puedes escribir un poquito ahora y seguir después. Tus palabras se guardan en este navegador.",
+  "maxLength": 12000,
+  "fields": [
+    {"id":"feelings","label":"¿Cómo te sientes hoy?","hint":"¿Qué emociones te están acompañando? ¿Hay algo que quieras soltar o que te esté haciendo ilusión?","placeholder":"Hoy me siento…"},
+    {"id":"yearReview","label":"¿Cómo ha sido este año para ti?","hint":"Cuéntalo como te salga: lo que viviste, lo que cambió, lo que aprendiste, lo que costó y todo lo que quieras recordar.","placeholder":"Si pienso en todo este año…"},
+    {"id":"bestMoments","label":"¿Qué es lo más bonito que te ha pasado este año?","hint":"Aquí caben grandes momentos y pequeños detalles: personas, logros, sorpresas o un día que todavía te haga sonreír.","placeholder":"Me quedo con…"}
+  ],
+  "ratingLabel": "Del 1 al 10, ¿qué nota le pondrías a este año?",
+  "ratingHelp": "Elige la nota que mejor represente cómo lo viviste. Puedes cambiarla después.",
+  "saveLabel": "Guardar mis palabras",
+  "footnote": "un ratito para mirarte con cariño ♡"
+}

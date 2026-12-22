@@ -21,11 +21,11 @@ const themes = [
  ['Un abrazo a distancia','Un abrazo para volver cuando lo necesites.','♡','cerquita de ti'],
  ['Juan Valdez','','♡','tú me invitas'],
  ['Noche de skin care','','♡','para cuidarnos'],
- ['Lo que viene','Un deseo para los días que todavía nos esperan.','☆','un deseo'],
+ ['Tu año, con tus palabras','Un espacio para contar cómo estás y mirar tu año con cariño.','✎','un ratito para ti'],
  ['Mi regalo eres tú','El último día guardará el detalle más especial de todos.','✿','el gran día']
 ];
 const schedule = globalThis.CalendarSchedule;
-let opened = new Set(), giftState, serverClock, busy = false, dayOne, dayTwo, dayThree, dayFour, dayFive, daySix, daySeven, dayEight, dayNine, dayTen, dayEleven, dayTwelve, dayThirteen, dayFourteen, dayFifteen, daySixteen, daySeventeen, dayEighteen, dayNineteen, dayTwenty, dayTwentyOne, dayTwentyTwo, quizAdvance, mysteryCheck, scratchCleanup, puzzleCleanup, rankingControls, storyControls, questionControls, dogChatControls, lunaresControls, hugControls;
+let opened = new Set(), giftState, serverClock, busy = false, dayOne, dayTwo, dayThree, dayFour, dayFive, daySix, daySeven, dayEight, dayNine, dayTen, dayEleven, dayTwelve, dayThirteen, dayFourteen, dayFifteen, daySixteen, daySeventeen, dayEighteen, dayNineteen, dayTwenty, dayTwentyOne, dayTwentyTwo, dayTwentyThree, quizAdvance, mysteryCheck, scratchCleanup, puzzleCleanup, rankingControls, storyControls, questionControls, dogChatControls, lunaresControls, hugControls, reflectionControls;
 function now() {
   return serverClock ? new Date(serverClock.time + performance.now() - serverClock.received) : new Date();
 }
@@ -87,7 +87,7 @@ function hasMemoryAnswer() {
 }
 function syncTaskButton() {
   const button = document.querySelector('#complete-day');
-  button.hidden = [14,16,17,18,19,20,21,22].includes(selected);
+  button.hidden = [14,16,17,18,19,20,21,22,23].includes(selected);
   const completed = giftState?.days?.[String(selected)]?.variables?.taskCompleted === true;
   button.textContent = completed ? '✓ Tarea cumplida' : 'Marcar tarea cumplida ✓';
   button.disabled = completed;
@@ -622,12 +622,13 @@ async function showDay(day) {
   if (day === 20 && !dayTwenty) dayTwenty = await api('/content/day-20.json');
   if (day === 21 && !dayTwentyOne) dayTwentyOne = await api('/content/day-21.json');
   if (day === 22 && !dayTwentyTwo) dayTwentyTwo = await api('/content/day-22.json');
+  if (day === 23 && !dayTwentyThree) dayTwentyThree = await api('/content/day-23.json');
   await updateGift(day, {opened:true});
   notify();
   notify('', false, '#gift-save-status');
   document.querySelector('#dialog-day').textContent = `DÍA ${String(day).padStart(2, '0')} · DICIEMBRE`;
-  document.querySelector('#dialog-title').textContent = day === 1 ? dayOne.title : day === 2 ? dayTwo.title : day === 3 ? dayThree.title : day === 4 ? dayFour.title : day === 5 ? dayFive.title : day === 6 ? daySix.title : day === 7 ? daySeven.title : day === 8 ? dayEight.title : day === 9 ? dayNine.title : day === 10 ? dayTen.title : day === 11 ? dayEleven.title : day === 12 ? dayTwelve.title : day === 13 ? dayThirteen.title : day === 14 ? dayFourteen.title : day === 15 ? dayFifteen.title : day === 16 ? daySixteen.title : day === 17 ? daySeventeen.title : day === 18 ? dayEighteen.title : day === 19 ? dayNineteen.title : day === 20 ? dayTwenty.title : day === 21 ? dayTwentyOne.title : day === 22 ? dayTwentyTwo.title : themes[day - 1][0];
-  document.querySelector('#dialog-copy').textContent = [1, 3, 7, 16, 19, 21, 22].includes(day) ? '' : day === 2 ? dayTwo.intro : day === 4 ? dayFour.intro : day === 5 ? dayFive.intro : day === 6 ? daySix.intro : day === 8 ? dayEight.intro : day === 9 ? dayNine.intro : day === 10 ? dayTen.intro : day === 11 ? dayEleven.intro : day === 12 ? dayTwelve.intro : day === 13 ? dayThirteen.intro : day === 14 ? dayFourteen.intro : day === 15 ? dayFifteen.intro : day === 17 ? daySeventeen.intro : day === 18 ? dayEighteen.intro : day === 20 ? dayTwenty.intro : themes[day - 1][1];
+  document.querySelector('#dialog-title').textContent = day === 1 ? dayOne.title : day === 2 ? dayTwo.title : day === 3 ? dayThree.title : day === 4 ? dayFour.title : day === 5 ? dayFive.title : day === 6 ? daySix.title : day === 7 ? daySeven.title : day === 8 ? dayEight.title : day === 9 ? dayNine.title : day === 10 ? dayTen.title : day === 11 ? dayEleven.title : day === 12 ? dayTwelve.title : day === 13 ? dayThirteen.title : day === 14 ? dayFourteen.title : day === 15 ? dayFifteen.title : day === 16 ? daySixteen.title : day === 17 ? daySeventeen.title : day === 18 ? dayEighteen.title : day === 19 ? dayNineteen.title : day === 20 ? dayTwenty.title : day === 21 ? dayTwentyOne.title : day === 22 ? dayTwentyTwo.title : day === 23 ? dayTwentyThree.title : themes[day - 1][0];
+  document.querySelector('#dialog-copy').textContent = [1, 3, 7, 16, 19, 21, 22].includes(day) ? '' : day === 2 ? dayTwo.intro : day === 4 ? dayFour.intro : day === 5 ? dayFive.intro : day === 6 ? daySix.intro : day === 8 ? dayEight.intro : day === 9 ? dayNine.intro : day === 10 ? dayTen.intro : day === 11 ? dayEleven.intro : day === 12 ? dayTwelve.intro : day === 13 ? dayThirteen.intro : day === 14 ? dayFourteen.intro : day === 15 ? dayFifteen.intro : day === 17 ? daySeventeen.intro : day === 18 ? dayEighteen.intro : day === 20 ? dayTwenty.intro : day === 23 ? dayTwentyThree.intro : themes[day - 1][1];
   dialog.classList.toggle('letter-dialog', [1, 3, 7].includes(day));
   dialog.classList.toggle('notes-dialog', day === 2);
   dialog.classList.toggle('date-dialog', day === 4);
@@ -648,6 +649,7 @@ async function showDay(day) {
   dialog.classList.toggle('lunares-dialog', day === 18);
   dialog.classList.toggle('celeste-dialog', day === 19);
   dialog.classList.toggle('hug-dialog', day === 20);
+  dialog.classList.toggle('reflection-dialog', day === 23);
   const content = document.querySelector('#gift-content');
   content.replaceChildren();
   if (day === 1) {
@@ -875,6 +877,17 @@ async function showDay(day) {
         } finally { busy = false; }
       }
     });
+  } else if (day === 23) {
+    reflectionControls = globalThis.buildGirasolReflection(content,dayTwentyThree,{
+      getState:() => giftState.days['23'].variables,
+      report:(message,error = false) => notify(message,error,'#gift-save-status'),
+      close:() => dialog.close(),
+      save:async variables => {
+        busy = true;
+        try { await updateGift(23,{variables}); }
+        finally { busy = false; }
+      }
+    });
   } else {
     const placeholder = document.createElement('div');
     placeholder.className = 'placeholder';
@@ -884,7 +897,7 @@ async function showDay(day) {
   if (![2, 4, 6, 8, 9, 10, 11, 13, 14, 17].includes(day)) document.querySelector('#keep').textContent = day === 1
     ? hasMemoryAnswer() ? 'Volver al jardín ♡' : `${dayOne.buttonLabel} ♡`
     : day === 3 ? `${dayThree.buttonLabel} ♡` : day === 5 ? `${dayFive.buttonLabel} ♡` : day === 7 ? `${daySeven.buttonLabel} ♡` : 'Volver al jardín ♡';
-  document.querySelector('#gift-foot').textContent = day === 1 ? 'el primero de muchos pequeños detalles' : day === 2 ? 'cinco por hoy, muchas más por descubrir' : day === 3 ? dayThree.footnote : day === 4 ? dayFour.footnote : day === 5 ? dayFive.footnote : day === 6 ? daySix.footnote : day === 7 ? daySeven.footnote : day === 8 ? dayEight.footnote : day === 9 ? dayNine.footnote : day === 10 ? dayTen.footnote : day === 11 ? dayEleven.footnote : day === 12 ? dayTwelve.footnote : day === 13 ? dayThirteen.footnote : day === 14 ? dayFourteen.footnote : day === 15 ? dayFifteen.footnote : [16,21,22].includes(day) ? '' : day === 17 ? daySeventeen.footnote : day === 18 ? dayEighteen.footnote : day === 19 ? dayNineteen.footnote : day === 20 ? dayTwenty.footnote : 'un detalle pensado para ti';
+  document.querySelector('#gift-foot').textContent = day === 1 ? 'el primero de muchos pequeños detalles' : day === 2 ? 'cinco por hoy, muchas más por descubrir' : day === 3 ? dayThree.footnote : day === 4 ? dayFour.footnote : day === 5 ? dayFive.footnote : day === 6 ? daySix.footnote : day === 7 ? daySeven.footnote : day === 8 ? dayEight.footnote : day === 9 ? dayNine.footnote : day === 10 ? dayTen.footnote : day === 11 ? dayEleven.footnote : day === 12 ? dayTwelve.footnote : day === 13 ? dayThirteen.footnote : day === 14 ? dayFourteen.footnote : day === 15 ? dayFifteen.footnote : [16,21,22].includes(day) ? '' : day === 17 ? daySeventeen.footnote : day === 18 ? dayEighteen.footnote : day === 19 ? dayNineteen.footnote : day === 20 ? dayTwenty.footnote : day === 23 ? dayTwentyThree.footnote : 'un detalle pensado para ti';
   if (day === 1 && hasMemoryAnswer()) notify(dayOne.savedMessage, false, '#gift-save-status');
   dialog.showModal();
   } catch (error) {
@@ -897,7 +910,10 @@ function closeOnBackdrop(event) {
   const modal = event.currentTarget;
   if (event.target !== modal) return;
   const r = modal.getBoundingClientRect();
-  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) modal.close();
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) {
+    if (modal === dialog && selected === 23 && reflectionControls) { void reflectionControls.close(); return; }
+    modal.close();
+  }
 }
 for (const modal of [dialog, guardian]) {
   modal.addEventListener('click', closeOnBackdrop);
@@ -911,11 +927,18 @@ for (const modal of [dialog, guardian]) {
       dogChatControls?.dispose(); dogChatControls = undefined;
       lunaresControls?.dispose(); lunaresControls = undefined;
       hugControls?.dispose(); hugControls = undefined;
+      reflectionControls?.dispose(); reflectionControls = undefined;
     }
     if (!dialog.open && !guardian.open) grid.querySelector(`[data-day="${selected}"]`)?.focus();
   });
 }
-document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
+document.querySelector('#close-dialog').addEventListener('click', () => {
+  if (selected === 23 && reflectionControls) { void reflectionControls.close(); return; }
+  dialog.close();
+});
+dialog.addEventListener('cancel',event => {
+  if (selected === 23 && reflectionControls) { event.preventDefault(); void reflectionControls.close(); }
+});
 document.querySelector('#close-guardian').addEventListener('click', () => guardian.close());
 document.querySelector('#wait-guardian').addEventListener('click', () => {
   const action = guardian.dataset.action;

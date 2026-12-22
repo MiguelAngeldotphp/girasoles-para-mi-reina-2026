@@ -117,6 +117,35 @@ if (day === 14 && patch.variables && 'questionVoucherQuestions' in patch.variabl
   patch = {...patch,variables:{...patch.variables,questionVoucherQuestions:questions.map(question => question.trim()),
     questionVoucherSaved:true,questionVoucherSavedAt:gift.variables.questionVoucherSavedAt ?? now.toISOString(),taskCompleted:true}};
 }
+if (day === 23 && patch.variables) {
+  const variables = patch.variables;
+  const derived = ['yearReflectionComplete','yearReflectionSavedAt','yearReflectionUpdatedAt','yearReflectionCompletedAt'];
+  const invalid = () => {
+    const error = new Error('Escribe tus respuestas con calma y elige una nota del 1 al 10. No pudimos guardar esos datos.');
+    error.code = 'INVALID_REFLECTION';
+    throw error;
+  };
+  if (derived.some(key => key in variables)) invalid();
+  if ('yearReflection' in variables) {
+    const definition = await loadContent(23);
+    const ids = definition.fields.map(field => field.id);
+    const incoming = variables.yearReflection;
+    if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming) ||
+      Object.keys(incoming).some(key => ![...ids,'rating'].includes(key)) ||
+      ids.some(id => id in incoming && (typeof incoming[id] !== 'string' || incoming[id].length > definition.maxLength)) ||
+      ('rating' in incoming && incoming.rating !== null && (!Number.isInteger(incoming.rating) || incoming.rating < 1 || incoming.rating > 10))) invalid();
+    const previous = gift.variables.yearReflection ?? {};
+    const reflection = Object.fromEntries(ids.map(id => [id,incoming[id] ?? previous[id] ?? '']));
+    reflection.rating = 'rating' in incoming ? incoming.rating : previous.rating ?? null;
+    const complete = ids.every(id => reflection[id].trim()) && Number.isInteger(reflection.rating);
+    const hasWords = ids.some(id => reflection[id].trim()) || reflection.rating !== null;
+    patch = {...patch,variables:{...variables,yearReflection:reflection,yearReflectionComplete:complete,
+      yearReflectionSavedAt:gift.variables.yearReflectionSavedAt ?? (hasWords ? now.toISOString() : null),
+      yearReflectionUpdatedAt:now.toISOString(),
+      yearReflectionCompletedAt:gift.variables.yearReflectionCompletedAt ?? (complete ? now.toISOString() : null),
+      ...(complete ? {taskCompleted:true} : {})}};
+  }
+}
 if (day === 17 && patch.variables && 'dogChatReplies' in patch.variables) {
   const definition = await loadContent(17);
   const incoming = patch.variables.dogChatReplies;
