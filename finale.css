@@ -1,0 +1,30 @@
+.finale-dialog{width:min(690px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow-y:auto;padding:32px 38px}
+.finale-dialog>.dialog-flower{font-size:40px}
+.finale-dialog h2{margin-bottom:12px}
+.finale-dialog #dialog-copy{max-width:400px;margin:0 auto 24px}
+.finale-gift [hidden]{display:none!important}
+.finale-envelope{display:block;width:min(365px,100%);margin:30px auto 0;padding:0;border:0;background:transparent;color:var(--ink)}
+.finale-envelope-face{position:relative;isolation:isolate;display:block;aspect-ratio:1.65;background:#f0e1c1;border:1px solid #d4bf94;border-radius:5px;box-shadow:0 12px 28px #82704c20,3px 5px 0 #e4d5b54d;transition:transform .25s}
+.finale-envelope-face:before{content:'';position:absolute;inset:0;background:linear-gradient(33deg,#e9d4aa 0 49.5%,transparent 50%) bottom left/51% 100% no-repeat,linear-gradient(-33deg,#f1dfbc 0 49.5%,transparent 50%) bottom right/51% 100% no-repeat;border-radius:4px;z-index:-1}
+.finale-envelope-face:after{content:'';position:absolute;inset:0 0 37%;background:#f8ecd3;clip-path:polygon(0 0,100% 0,50% 100%);z-index:-1;filter:drop-shadow(0 1px 0 #d4bf94)}
+.finale-envelope:hover .finale-envelope-face{transform:translateY(-4px) rotate(-1deg)}
+.finale-envelope:disabled{cursor:wait}
+.finale-stamp{position:absolute;right:14px;top:13px;border:1px dashed #a18b5f;padding:5px 7px;font:10px var(--sans);letter-spacing:1px;color:#907b53;transform:rotate(8deg)}
+.finale-seal{position:absolute;top:30%;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:53px;height:53px;border-radius:50%;border:1px solid #c99c3b;background:#ddb04d;box-shadow:0 3px 7px #9f79252b;color:#fff7de;font-size:37px;line-height:1}
+.finale-address{position:absolute;bottom:36px;left:0;right:0;font:32px/1.2 var(--hand);color:#596d46}
+.finale-sender{position:absolute;bottom:17px;left:0;right:0;font:11px var(--sans);letter-spacing:1px;color:#8b795a}
+.finale-open-label{display:inline-block;background:var(--sage);color:#fffaf0;border-radius:6px;font-size:14px;padding:11px 22px;margin-top:24px}
+.finale-hint{font:21px/1.4 var(--hand);color:#8a7755;margin:12px 0 25px}
+.finale-letter{position:relative;text-align:left;background:#fffcf4;border:1px solid #e1d5ba;border-radius:4px;padding:31px 34px;margin:25px 0 20px;box-shadow:3px 5px 0 #e8dec477;animation:finale-unfold .45s ease-out}
+.finale-letter:before{content:'✿';position:absolute;right:24px;top:19px;color:#c79b3e;font-size:30px;transform:rotate(12deg)}
+.finale-eyebrow{font:9px/1.5 var(--sans);letter-spacing:2px;color:#9a8861;margin:0 35px 22px 0}
+.finale-greeting{font:32px/1.3 var(--hand);font-weight:500;color:var(--sage);margin:0 0 19px}
+.finale-greeting:focus{outline:none}
+.finale-paragraph{font:15px/1.9 var(--sans);color:#5b5f4d;margin:0 0 18px;overflow-wrap:anywhere}
+.finale-closing{border:0;border-top:1px solid #e0d7bf;border-bottom:1px solid #e0d7bf;padding:21px 4px;margin:27px 0 24px;font:28px/1.35 var(--hand);text-align:center;color:#637650}
+.finale-signature{font:26px/1.4 var(--hand);white-space:pre-line;text-align:right;color:#8a7550;margin:0}
+.finale-saved{font:12px/1.6 var(--sans);color:var(--sage);max-width:360px;margin:18px auto 0}
+.finale-rewrap{border:0;background:none;color:#8a7858;text-decoration:underline;text-underline-offset:4px;font-size:12px;min-height:44px;margin:4px 0 8px;padding:8px 14px}
+@keyframes finale-unfold{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.finale-dialog{padding:29px 18px 24px}.finale-dialog h2{font-size:29px}.finale-letter{padding:27px 21px}.finale-paragraph{font-size:15px;line-height:1.85}.finale-closing{font-size:26px}.finale-envelope{width:min(330px,100%)}.finale-address{font-size:30px;bottom:32px}.finale-sender{font-size:10px;bottom:15px}.finale-hint{font-size:20px}.finale-eyebrow{letter-spacing:1.6px}}
+@media(prefers-reduced-motion:reduce){.finale-letter{animation:none}.finale-envelope-face{transition:none}}

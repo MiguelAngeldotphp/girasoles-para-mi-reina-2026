@@ -1,0 +1,24 @@
+{
+  "day": 24,
+  "type": "christmas-letter",
+  "title": "Mi regalo eres tú",
+  "intro": "El último girasol de este diciembre guarda unas palabras para ti. ♡",
+  "envelopeTo": "Para Ariana",
+  "envelopeFrom": "de Miguel, con cariño",
+  "openLabel": "Abrir mi carta ♡",
+  "instruction": "Toca el sello. Este último girasol es tuyo.",
+  "eyebrow": "24 DÍAS PENSANDO EN TI",
+  "greeting": "Mi Reina,",
+  "paragraphs": [
+    "Llegamos al último girasol de este pequeño diciembre y quería cerrar con algo sencillo: unas palabras para recordarte lo importante que te has vuelto para mí en tan poquito tiempo.",
+    "Preparar cada sorpresa fue una forma de decirte que me gusta compartir contigo: nuestros recuerdos, las frases que solo nosotros entendemos, las risas y esos pequeños momentos que se me quedan dando vueltas en la cabeza. Ojalá este jardín te haya sacado tantas sonrisas como a mí me sacó imaginarte descubriéndolo.",
+    "Admiro tu valentía, tu inteligencia y esas ganas tuyas de seguir creciendo, incluso cuando las cosas se ponen difíciles. Esta Navidad deseo que encuentres motivos para sentirte orgullosa de ti, tranquilidad para lo que te preocupa y mucha ilusión por todo lo bonito que todavía puedes vivir.",
+    "Quiero seguir conociéndote, acompañarte y sumar muchos más recuerdos contigo. Y, como ya te lo he dicho, puedes contar conmigo: para escucharte, para ayudarte en lo que esté dentro de mis posibilidades o simplemente para estar cerquita cuando lo necesites.",
+    "Gracias por dejarme compartir este pedacito de diciembre contigo. Me gustas muchísimo y te quiero un montón, Reina. ♡"
+  ],
+  "closing": "El calendario termina aquí, pero mis ganas de seguir compartiendo contigo no.",
+  "signature": "Feliz Navidad, Reina.\nCon cariño, tu Loquito ♡",
+  "savedMessage": "Tu carta quedó guardada en este jardín. Puedes volver a leerla cuando quieras. ✓",
+  "rewrapLabel": "Volver a ver el sobre",
+  "footnote": "el último girasol, con todo mi cariño"
+}

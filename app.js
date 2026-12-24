@@ -22,10 +22,10 @@ const themes = [
  ['Juan Valdez','','♡','tú me invitas'],
  ['Noche de skin care','','♡','para cuidarnos'],
  ['Tu año, con tus palabras','Un espacio para contar cómo estás y mirar tu año con cariño.','✎','un ratito para ti'],
- ['Mi regalo eres tú','El último día guardará el detalle más especial de todos.','✿','el gran día']
+ ['Mi regalo eres tú','El último girasol guarda una carta navideña para ti.','✿','el gran día']
 ];
 const schedule = globalThis.CalendarSchedule;
-let opened = new Set(), giftState, serverClock, busy = false, dayOne, dayTwo, dayThree, dayFour, dayFive, daySix, daySeven, dayEight, dayNine, dayTen, dayEleven, dayTwelve, dayThirteen, dayFourteen, dayFifteen, daySixteen, daySeventeen, dayEighteen, dayNineteen, dayTwenty, dayTwentyOne, dayTwentyTwo, dayTwentyThree, quizAdvance, mysteryCheck, scratchCleanup, puzzleCleanup, rankingControls, storyControls, questionControls, dogChatControls, lunaresControls, hugControls, reflectionControls;
+let opened = new Set(), giftState, serverClock, busy = false, dayOne, dayTwo, dayThree, dayFour, dayFive, daySix, daySeven, dayEight, dayNine, dayTen, dayEleven, dayTwelve, dayThirteen, dayFourteen, dayFifteen, daySixteen, daySeventeen, dayEighteen, dayNineteen, dayTwenty, dayTwentyOne, dayTwentyTwo, dayTwentyThree, dayTwentyFour, quizAdvance, mysteryCheck, scratchCleanup, puzzleCleanup, rankingControls, storyControls, questionControls, dogChatControls, lunaresControls, hugControls, reflectionControls, finaleControls;
 function now() {
   return serverClock ? new Date(serverClock.time + performance.now() - serverClock.received) : new Date();
 }
@@ -87,7 +87,7 @@ function hasMemoryAnswer() {
 }
 function syncTaskButton() {
   const button = document.querySelector('#complete-day');
-  button.hidden = [14,16,17,18,19,20,21,22,23].includes(selected);
+  button.hidden = [14,16,17,18,19,20,21,22,23,24].includes(selected);
   const completed = giftState?.days?.[String(selected)]?.variables?.taskCompleted === true;
   button.textContent = completed ? '✓ Tarea cumplida' : 'Marcar tarea cumplida ✓';
   button.disabled = completed;
@@ -623,6 +623,7 @@ async function showDay(day) {
   if (day === 21 && !dayTwentyOne) dayTwentyOne = await api('/content/day-21.json');
   if (day === 22 && !dayTwentyTwo) dayTwentyTwo = await api('/content/day-22.json');
   if (day === 23 && !dayTwentyThree) dayTwentyThree = await api('/content/day-23.json');
+  if (day === 24 && !dayTwentyFour) dayTwentyFour = await api('/content/day-24.json');
   await updateGift(day, {opened:true});
   notify();
   notify('', false, '#gift-save-status');
@@ -650,6 +651,11 @@ async function showDay(day) {
   dialog.classList.toggle('celeste-dialog', day === 19);
   dialog.classList.toggle('hug-dialog', day === 20);
   dialog.classList.toggle('reflection-dialog', day === 23);
+  dialog.classList.toggle('finale-dialog', day === 24);
+  if (day === 24) {
+    document.querySelector('#dialog-title').textContent = dayTwentyFour.title;
+    document.querySelector('#dialog-copy').textContent = dayTwentyFour.intro;
+  }
   const content = document.querySelector('#gift-content');
   content.replaceChildren();
   if (day === 1) {
@@ -888,6 +894,16 @@ async function showDay(day) {
         finally { busy = false; }
       }
     });
+  } else if (day === 24) {
+    finaleControls = globalThis.buildGirasolFinale(content,dayTwentyFour,{
+      getState:() => giftState.days['24'].variables,
+      report:(message,error = false) => notify(message,error,'#gift-save-status'),
+      save:async variables => {
+        busy = true;
+        try { await updateGift(24,{variables}); }
+        finally { busy = false; }
+      }
+    });
   } else {
     const placeholder = document.createElement('div');
     placeholder.className = 'placeholder';
@@ -899,6 +915,7 @@ async function showDay(day) {
     : day === 3 ? `${dayThree.buttonLabel} ♡` : day === 5 ? `${dayFive.buttonLabel} ♡` : day === 7 ? `${daySeven.buttonLabel} ♡` : 'Volver al jardín ♡';
   document.querySelector('#gift-foot').textContent = day === 1 ? 'el primero de muchos pequeños detalles' : day === 2 ? 'cinco por hoy, muchas más por descubrir' : day === 3 ? dayThree.footnote : day === 4 ? dayFour.footnote : day === 5 ? dayFive.footnote : day === 6 ? daySix.footnote : day === 7 ? daySeven.footnote : day === 8 ? dayEight.footnote : day === 9 ? dayNine.footnote : day === 10 ? dayTen.footnote : day === 11 ? dayEleven.footnote : day === 12 ? dayTwelve.footnote : day === 13 ? dayThirteen.footnote : day === 14 ? dayFourteen.footnote : day === 15 ? dayFifteen.footnote : [16,21,22].includes(day) ? '' : day === 17 ? daySeventeen.footnote : day === 18 ? dayEighteen.footnote : day === 19 ? dayNineteen.footnote : day === 20 ? dayTwenty.footnote : day === 23 ? dayTwentyThree.footnote : 'un detalle pensado para ti';
   if (day === 1 && hasMemoryAnswer()) notify(dayOne.savedMessage, false, '#gift-save-status');
+  if (day === 24) document.querySelector('#gift-foot').textContent = dayTwentyFour.footnote;
   dialog.showModal();
   } catch (error) {
     if (error.code === 'DAY_ONE_ANSWER_REQUIRED') showMemoryReminder();
@@ -928,6 +945,7 @@ for (const modal of [dialog, guardian]) {
       lunaresControls?.dispose(); lunaresControls = undefined;
       hugControls?.dispose(); hugControls = undefined;
       reflectionControls?.dispose(); reflectionControls = undefined;
+      finaleControls?.dispose(); finaleControls = undefined;
     }
     if (!dialog.open && !guardian.open) grid.querySelector(`[data-day="${selected}"]`)?.focus();
   });
